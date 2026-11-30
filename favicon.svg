@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>rect{fill:#12151a}path{stroke:#f1f3f5}@media (prefers-color-scheme:dark){rect{fill:#f1f3f5}path{stroke:#12151a}}</style>
+  <rect width="64" height="64" rx="14"/>
+  <path d="M22 16v32M22 34l16-18M28 28l12 20" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="47" cy="47" r="4.5" fill="#2f4cf0"/>
+</svg>

@@ -1,0 +1,101 @@
+/* =====================================================================
+   case.css: o molde de todas as páginas de projeto.
+   Abertura com números, "momentos" em que o visitante mexe, o
+   "Como foi feito" fechado e o convite no fim.
+   Cada projeto define a própria cor em --client (no CSS da pasta dele)
+   e acrescenta só a interação que é exclusiva dele.
+   ===================================================================== */
+
+/* ---------- Abertura ---------- */
+.case-hero { padding-block: clamp(40px, 8vw, 96px) 0; }
+.case-hero h1 { font-size: clamp(2.6rem, 11vw, 8.5rem); line-height: 0.92; letter-spacing: -0.03em; }
+.case-hero h1 span { color: var(--client); }
+.case-hero .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; margin-top: 28px; }
+@media (max-width: 760px) { .case-hero .row { grid-template-columns: 1fr; } }
+.case-hero .row > p { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.45; max-width: 34ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 999px; }
+.case-hero .aside-note { color: var(--soft); margin-top: 16px; }
+
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--ink); margin-top: 48px; }
+@media (max-width: 640px) { .nums { grid-template-columns: 1fr; } }
+.num { padding: 22px 20px 22px 0; display: flex; flex-direction: column; gap: 6px; }
+.num + .num { border-left: 1px solid var(--line-strong); padding-left: 20px; }
+@media (max-width: 640px) { .num + .num { border-left: 0; border-top: 1px solid var(--line-strong); padding-left: 0; } }
+.num strong { font: 800 clamp(2.4rem, 5vw, 3.6rem)/1 var(--f-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.num span { color: var(--soft); font-size: 0.95rem; }
+
+/* ---------- Momentos ---------- */
+.moment { padding-block: clamp(64px, 10vw, 120px) 0; }
+.moment-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-bottom: 28px; }
+@media (max-width: 760px) { .moment-head { grid-template-columns: 1fr; } }
+.moment-head p { color: var(--soft); max-width: 40ch; }
+.note-line { color: var(--soft); margin-top: 10px; }
+
+/* Antes e depois (arrastar). A proporção vem de --ratio em cada projeto. */
+.compare { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: var(--ratio, 16 / 10); background: var(--client-bg, var(--paper-2)); --x: 50%; }
+.compare .after, .compare .before { position: absolute; inset: 0; }
+.compare .after img { width: 100%; height: 100%; object-fit: cover; }
+.compare .before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; background: var(--pencil); transform: translateX(-1px); pointer-events: none; }
+.compare .handle::after {
+  content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%;
+  background: var(--pencil); color: var(--on-pencil); display: grid; place-items: center; font: 700 16px/1 var(--f-body); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.compare .tag { position: absolute; top: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(18, 21, 26, 0.84); color: #fff; pointer-events: none; }
+.compare .tag.l { left: 12px; }
+.compare .tag.r { right: 12px; }
+.compare input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(input:focus-visible) .handle::after { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Tela que troca conforme a rolagem: texto à esquerda, tela fixa à direita. */
+.story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 64px); }
+@media (max-width: 860px) { .story { grid-template-columns: 1fr; } }
+.story-steps { display: flex; flex-direction: column; }
+.story-step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px 0 24px 20px; border-left: 2px solid var(--line-strong); opacity: 0.45; transition: border-color 300ms var(--ease), opacity 300ms var(--ease); }
+.story-step.on { border-color: var(--pencil); opacity: 1; }
+.story-step h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.1; letter-spacing: -0.015em; }
+.story-step p { color: var(--soft); max-width: 34ch; }
+.story-step .inline-shot { display: none; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); margin-top: 8px; }
+.story-stage { position: sticky; top: max(84px, calc(50vh - 220px)); align-self: start; }
+.screens { position: relative; aspect-ratio: var(--screens-ratio, 16 / 10); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--client-bg, var(--paper-2)); }
+.screens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--screens-fit, contain); object-position: top; opacity: 0; transform: scale(1.03); transition: opacity 500ms var(--ease), transform 700ms var(--ease); }
+.screens img.fit { object-fit: contain; object-position: center; }
+.screens img.on { opacity: 1; transform: none; }
+.dots { display: flex; gap: 6px; margin-top: 12px; }
+.dots i { width: 22px; height: 3px; border-radius: 2px; background: var(--line-strong); transition: background 300ms, width 300ms var(--ease); }
+.dots i.on { background: var(--pencil); width: 40px; }
+@media (max-width: 860px) {
+  .story-stage { display: none; }
+  .story-step { min-height: 0; opacity: 1; border-color: var(--pencil); }
+  .story-step .inline-shot { display: block; }
+}
+
+/* Painel genérico usado nas demonstrações. */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.4vw, 22px); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel .ph { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--soft); }
+.panel .ph b { color: var(--client); font: 800 1rem/1 var(--f-display); }
+.demo-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.demo-actions .mono { color: var(--soft); }
+
+/* ---------- Como foi feito (para quem quiser) ---------- */
+details.how { margin-top: clamp(64px, 10vw, 120px); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); }
+details.how summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 22px; font: 800 1.3rem/1.1 var(--f-display); }
+details.how summary::-webkit-details-marker { display: none; }
+details.how summary::after { content: "+"; font: 500 1.4rem/1 var(--f-mono); color: var(--pencil); transition: transform 300ms var(--ease); }
+details.how[open] summary::after { transform: rotate(45deg); }
+.how-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-bottom: 28px; }
+@media (max-width: 760px) { .how-body { grid-template-columns: 1fr; } }
+.how-body h3 { font: 700 1rem/1.3 var(--f-body); letter-spacing: 0; margin-bottom: 4px; }
+.how-body p { color: var(--soft); font-size: 0.95rem; }
+.how-links { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 28px; }
+
+/* ---------- Convite e navegação entre projetos ---------- */
+.case-cta { padding-block: clamp(64px, 10vw, 112px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
+@media (max-width: 760px) { .case-cta { grid-template-columns: 1fr; } }
+.case-cta h2 { font-size: clamp(2.2rem, 5.6vw, 4rem); line-height: 0.98; max-width: 14ch; }
+.case-cta p { color: var(--soft); margin-top: 14px; max-width: 40ch; }
+.case-next { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 24px; border-top: 1px solid var(--line); color: var(--soft); }
+.case-next a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.case-next a:hover { color: var(--ink); }
+.case-page .site-footer { margin-top: 0; }

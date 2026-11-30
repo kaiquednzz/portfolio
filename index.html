@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kaique · Sites e sistemas sob medida</title>
+  <meta name="description" content="Eu sou o Kaique, desenvolvedor web. Faço landing pages, sites institucionais e sistemas sob medida, do rascunho ao site no ar. Resposta em até 1 dia útil.">
+  <meta name="theme-color" content="#f1f3f5">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Prévia ao compartilhar no WhatsApp e nas redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Kaique · Sites e sistemas sob medida">
+  <meta property="og:description" content="Landing pages, sites institucionais e sistemas, do rascunho ao site no ar.">
+  <meta property="og:image" content="https://kaiquedev.pages.dev/assets/img/og.png">
+  <meta property="og:url" content="https://kaiquedev.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kaiquedev.pages.dev/">
+
+  <!-- Só a fonte dos títulos é pré-carregada: é ela que aparece primeiro, gigante. -->
+  <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/escolha.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Kaique, página inicial">kaique<span>.</span></a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="#escolha">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#processo">Como trabalho</a>
+        <a href="#perguntas">Dúvidas</a>
+        <a class="btn small solid" href="briefing/">Começar projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. ABERTURA: quem e o quê, em 5 segundos -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="rule" aria-hidden="true"></div>
+      <div class="hero-meta mono"><span>Desenvolvedor web · Sites e sistemas sob medida</span><span>Resposta em até 1 dia útil</span></div>
+
+      <h1 id="hero-title">
+        <span class="line"><span style="--i:0">Crio sites</span></span>
+        <span class="line"><span style="--i:1">para quem quer</span></span>
+        <span class="line"><span style="--i:2">ser <em>escolhido.</em></span></span>
+      </h1>
+
+      <span class="note n1 mono" aria-hidden="true">do rascunho ao site no ar</span>
+
+      <div class="hero-row">
+        <p class="lead">Eu sou o <strong>Kaique</strong>. Faço landing pages, sites institucionais e sistemas com login e banco de dados, pensados para o seu cliente encontrar você e confiar em você.</p>
+        <div class="actions">
+          <a class="btn solid" href="#escolha">Começar meu projeto <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="#projetos">Ver projetos</a>
+        </div>
+      </div>
+      <span class="note n2 mono" aria-hidden="true">escolha · briefing · proposta</span>
+    </section>
+
+    <!-- 2. O QUE VOCÊ PRECISA? Sem JavaScript, cada card é um link direto para o briefing. -->
+    <section class="sec wrap choose-wrap" id="escolha" aria-labelledby="escolha-title">
+      <div class="choose">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow mono">Escolha um caminho</span>
+            <h2 id="escolha-title">O que você tem em mente?</h2>
+            <div class="rule pencil" aria-hidden="true"></div>
+          </div>
+          <p>Escolha uma opção e veja um site de exemplo ser montado na sua frente, do rascunho ao resultado. Depois, siga para o briefing com a escolha já marcada.</p>
+        </div>
+
+        <div class="cards" id="cards">
+          <a class="card reveal" style="--d:0" href="briefing/?tipo=landing" data-tipo="landing">
+            <div class="thumb" aria-hidden="true"><i style="width:40%"></i><i style="height:28px"></i><i style="width:70%"></i><i></i></div>
+            <h3>Landing page</h3>
+            <p>Uma página com um objetivo: vender, captar contatos ou divulgar.</p>
+            <span class="go mono" aria-hidden="true">ver a montagem →</span>
+          </a>
+          <a class="card reveal" style="--d:1" href="briefing/?tipo=institucional" data-tipo="institucional">
+            <div class="thumb" aria-hidden="true"><i></i><i style="height:22px;width:60%"></i><i style="width:30%"></i><i style="width:85%"></i></div>
+            <h3>Site institucional</h3>
+            <p>Algumas páginas que apresentam o seu negócio e passam confiança.</p>
+            <span class="go mono" aria-hidden="true">ver a montagem →</span>
+          </a>
+          <a class="card reveal" style="--d:2" href="briefing/?tipo=sistema" data-tipo="sistema">
+            <div class="thumb" aria-hidden="true" style="grid-template-columns:1fr 3fr"><i style="height:44px;grid-row:span 3"></i><i></i><i style="height:18px"></i><i></i></div>
+            <h3>Sistema sob medida</h3>
+            <p>Login, banco de dados e telas feitas para o jeito que você trabalha.</p>
+            <span class="go mono" aria-hidden="true">ver a montagem →</span>
+          </a>
+          <a class="card reveal" style="--d:3" href="briefing/?tipo=ajuda" data-tipo="ajuda">
+            <div class="thumb" aria-hidden="true"><i style="width:60%"></i><i style="width:45%;justify-self:end"></i><i style="width:70%"></i><i style="width:40%;justify-self:end"></i></div>
+            <h3>Ainda não sei</h3>
+            <p>Sem problema. Descobrimos juntos o que faz mais sentido.</p>
+            <span class="go mono" aria-hidden="true">ver como funciona →</span>
+          </a>
+        </div>
+
+        <div id="palco" class="stage" data-phase="idle" hidden tabindex="-1" role="region" aria-labelledby="palco-title">
+          <div class="info">
+            <span class="eyebrow mono" id="palco-eyebrow"></span>
+            <h3 id="palco-title" tabindex="-1"></h3>
+            <p id="palco-desc"></p>
+            <ul id="palco-list"></ul>
+            <div class="actions">
+              <a class="btn solid" id="palco-cta" href="briefing/"><span id="palco-cta-text">Começar o briefing</span> <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+            <div class="row-links">
+              <button class="linkish" type="button" id="voltar">Escolher outro</button>
+              <button class="linkish" type="button" id="replay">Ver a montagem de novo</button>
+            </div>
+            <div class="phase-label mono" aria-hidden="true"><span class="dot"></span><span id="phase-text"></span></div>
+          </div>
+          <div class="browser" aria-hidden="true">
+            <div class="bar"><b></b><b></b><b></b><span class="mono" id="palco-url"></span><em class="mono">exemplo</em></div>
+            <div class="screen" id="screen"></div>
+          </div>
+        </div>
+        <p class="sr-only" id="aviso" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 3. PROJETOS: a prova -->
+    <section class="sec wrap" id="projetos" aria-labelledby="projetos-title">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow mono">Projetos</span>
+          <h2 id="projetos-title">Feito, no ar e funcionando.</h2>
+          <div class="rule pencil" aria-hidden="true"></div>
+        </div>
+        <p>Cada projeto tem uma página curta onde você pode mexer e ver como ele funciona.</p>
+      </div>
+
+      <div class="projects">
+        <a class="project featured reveal" href="projetos/iejb/" style="--client:#fbf3ec">
+          <div class="shot">
+            <img src="projetos/iejb/img/hub-celular.webp" width="1400" height="956" loading="lazy" alt="O app da IEJB aberto em três celulares, com escala, avisos e agenda.">
+          </div>
+          <div class="body">
+            <span class="kind mono">Site + sistema sob medida</span>
+            <h3>IEJB</h3>
+            <p>A igreja vivia em planilhas e grupos de WhatsApp. Hoje tem site no topo do Google e um app que organiza tudo.</p>
+            <div class="stats" aria-label="Resultados">
+              <div><strong>1º</strong><span>no Google para “iejb”</span></div>
+              <div><strong>Top 10</strong><span>na busca local</span></div>
+            </div>
+            <span class="go">Ver o case <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="project reveal" style="--d:1;--client:#0d1420" href="projetos/barbearia/">
+          <div class="shot">
+            <img src="projetos/barbearia/img/barb-home.webp" width="1200" height="867" loading="lazy" alt="Página inicial da barbearia, com a fachada e o botão de agendar.">
+          </div>
+          <div class="body">
+            <span class="kind mono">Site institucional · Projeto acadêmico</span>
+            <h3>A Barbearia</h3>
+            <p>O cliente escolhe o serviço e o horário, e a mensagem do WhatsApp já sai pronta.</p>
+            <span class="go">Ver o case <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="project reveal" style="--d:2;--client:#080808" href="projetos/zuno/">
+          <div class="shot">
+            <img src="projetos/zuno/img/zuno-hero.webp" width="1200" height="658" loading="lazy" alt="Topo da página da Zuno, com fundo preto, título dourado e uma bateria.">
+            <span class="flag mono">Marca fictícia</span>
+          </div>
+          <div class="body">
+            <span class="kind mono">Landing page · Estudo de marca</span>
+            <h3>Zuno</h3>
+            <p>Uma marca premium criada do zero, para mostrar o que cor, letra e espaço fazem por um produto.</p>
+            <span class="go">Ver o case <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. COMO EU TRABALHO: tirar o medo de contratar -->
+    <section class="sec wrap" id="processo" aria-labelledby="processo-title">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow mono">Como eu trabalho</span>
+          <h2 id="processo-title">Quatro passos, sem surpresa.</h2>
+          <div class="rule pencil" aria-hidden="true"></div>
+        </div>
+        <p>Você sabe o que vai acontecer em cada etapa, e nada vai ao ar sem a sua aprovação.</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step">
+          <span class="n" aria-hidden="true">01</span>
+          <span class="who mono">Você</span>
+          <h3>Conta o que precisa</h3>
+          <p>Responde o briefing em cerca de 10 minutos, sem termos técnicos.</p>
+        </li>
+        <li class="step">
+          <span class="n" aria-hidden="true">02</span>
+          <span class="who mono">Eu</span>
+          <h3>Mando uma proposta</h3>
+          <p>Em até 1 dia útil, com escopo, prazo e valor por escrito.</p>
+        </li>
+        <li class="step">
+          <span class="n" aria-hidden="true">03</span>
+          <span class="who mono">Nós dois</span>
+          <h3>Construímos juntos</h3>
+          <p>Você acompanha prévias reais e pede ajustes antes de cada etapa fechar.</p>
+        </li>
+        <li class="step">
+          <span class="n" aria-hidden="true">04</span>
+          <span class="who mono">Eu</span>
+          <h3>Entrego e acompanho</h3>
+          <p>O site vai ao ar no seu nome e eu sigo por perto para o que precisar.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. SOBRE MIM: confiança -->
+    <section class="sec wrap" id="sobre" aria-labelledby="sobre-title">
+      <div class="about">
+        <figure class="portrait reveal">
+          <img src="assets/img/kaique.webp" width="440" height="440" loading="lazy" alt="Foto de Kaique, de moletom, olhando para a câmera.">
+          <span class="frame" aria-hidden="true"></span>
+          <figcaption class="mono">Kaique · desenvolvedor web</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow mono">Sobre mim</span>
+          <h2 id="sobre-title">Antes do código, eu entendo o seu negócio.</h2>
+          <div class="text">
+            <p>Eu sou o Kaique e estudo Sistemas para Internet na Fatec São Roque. Comecei pelo HTML e pelo CSS e hoje construo também sistemas com login e banco de dados, como o app que organiza a rotina da IEJB.</p>
+            <p>Gosto de começar pelas perguntas: quem é o seu cliente, como ele chega até você e o que faz ele escolher você. O site vem depois, para responder a isso.</p>
+          </div>
+          <div class="facts mono">
+            <span>Sistemas para Internet · Fatec</span>
+            <span>Sites e sistemas</span>
+            <span>Atendimento direto comigo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERGUNTAS FREQUENTES: responder objeções -->
+    <section class="sec wrap" id="perguntas" aria-labelledby="perguntas-title">
+      <div class="faq">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow mono">Dúvidas</span>
+            <h2 id="perguntas-title">Antes de você perguntar.</h2>
+            <div class="rule pencil" aria-hidden="true"></div>
+          </div>
+          <p>Não achou a sua? O briefing tem espaço para qualquer pergunta.</p>
+        </div>
+        <div class="qa">
+          <details>
+            <summary>Quanto tempo leva?</summary>
+            <div class="answer"><p>Depende do tamanho do projeto e de quando os textos e as fotos ficam prontos. O prazo vem por escrito na proposta, antes de qualquer pagamento, e você acompanha cada etapa pelas prévias.</p></div>
+          </details>
+          <details>
+            <summary>Quanto custa?</summary>
+            <div class="answer"><p>Cada projeto é diferente, então o valor sai na proposta, depois que entendo o que você precisa. Ela chega em até 1 dia útil depois do briefing, sem compromisso.</p></div>
+          </details>
+          <details>
+            <summary>E o domínio e a hospedagem?</summary>
+            <div class="answer">
+              <p>O domínio (o endereço, como suaempresa.com.br) fica registrado no seu nome. Se você ainda não tem, eu ajudo a registrar.</p>
+              <p>A hospedagem também fica em uma conta sua. Para a maioria dos sites, uso serviços confiáveis com plano gratuito, então o custo mensal pode ser zero.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Posso pedir alterações?</summary>
+            <div class="answer"><p>Pode. Durante a construção você vê prévias reais e pede ajustes. Quantas rodadas estão incluídas fica combinado na proposta, para ninguém ter surpresa.</p></div>
+          </details>
+          <details>
+            <summary>E depois que o site estiver no ar?</summary>
+            <div class="answer"><p>Você escolhe: eu entrego tudo explicado para você ou sua equipe cuidar, ou você contrata a manutenção comigo, com atualizações e suporte todo mês.</p></div>
+          </details>
+          <details>
+            <summary>Preciso entender de tecnologia?</summary>
+            <div class="answer"><p>Não. Eu explico cada decisão em português claro. Você só precisa conhecer o seu negócio, e disso você entende melhor do que ninguém.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONVITE FINAL -->
+    <section class="sec wrap" id="contato" aria-labelledby="contato-title">
+      <div class="invite reveal" id="invite">
+        <span class="eyebrow mono">Próximo passo</span>
+        <h2 id="contato-title">Vamos tirar a sua ideia do <span>papel?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 14 C 50 4, 120 4, 197 10"/></svg></span></h2>
+        <p>Conte o que você precisa no briefing. Leva cerca de 10 minutos, e eu respondo em até 1 dia útil.</p>
+        <div class="actions">
+          <a class="btn solid" href="briefing/">Começar o briefing <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="https://wa.me/5511937106782" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn" href="mailto:kaiquednzz@gmail.com">Mandar um e-mail</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="./">kaique<span>.</span></a>
+        <p>Landing pages, sites institucionais e sistemas sob medida, do rascunho ao site no ar.</p>
+      </div>
+      <div>
+        <h2>Navegar</h2>
+        <ul>
+          <li><a href="#escolha">Serviços</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#processo">Como trabalho</a></li>
+          <li><a href="briefing/">Briefing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="https://wa.me/5511937106782" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:kaiquednzz@gmail.com">E-mail</a></li>
+          <li><a href="https://github.com/kaiquednzz" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="legal mono">
+        <span>© 2026 Kaique</span>
+        <a href="privacidade/">Privacidade</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

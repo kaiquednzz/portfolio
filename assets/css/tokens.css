@@ -1,0 +1,68 @@
+/* =====================================================================
+   tokens.css: o coração do design.
+   Toda cor, fonte, espaço e duração do site sai daqui. Mudou aqui, mudou
+   no site inteiro. Nenhum outro arquivo deveria ter cor "solta" (hex),
+   exceto as cores dos projetos dos clientes, que são deles e não minhas.
+   ===================================================================== */
+
+/* Fontes hospedadas no próprio site: uma conexão a menos e nenhum dado
+   do visitante enviado ao Google. "swap" mostra o texto na hora com a
+   fonte do sistema e troca quando a fonte chega. */
+@font-face {
+  font-family: "Syne";
+  src: url("../fonts/syne.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* Cores: "Prancheta". Papel claro, tinta escura e um lápis azul que
+     marca tudo que é anotação, foco ou ação. */
+  --paper: #f1f3f5;
+  --paper-2: #e6e9ed;
+  --card: #ffffff;
+  --ink: #12151a;
+  --soft: #4a525e;        /* texto secundário: 7,1:1 sobre o papel */
+  --line: rgba(18, 21, 26, 0.09);
+  --line-strong: rgba(18, 21, 26, 0.2);
+  --pencil: #2f4cf0;      /* 5,5:1 sobre o papel, passa como texto (mínimo AA: 4,5:1) */
+  --on-pencil: #ffffff;
+  --wire: #8b95a3;        /* traço de rascunho (wireframe) */
+
+  /* Tipografia: "Marcador". Syne nos títulos, Manrope no texto e
+     JetBrains Mono nas anotações. */
+  --f-display: "Syne", "Arial Black", system-ui, sans-serif;
+  --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Espaço e forma */
+  --wrap: 1120px;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --section: clamp(80px, 11vw, 144px);
+  --radius: 12px;
+  --radius-l: 18px;
+
+  /* Movimento: sai rápido, chega devagar. Três durações e só. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-micro: 200ms;
+  --t-move: 600ms;
+  --t-slow: 900ms;
+}
+
+/* Tema único, claro, de propósito: a identidade aprovada é a "Prancheta",
+   uma folha de papel. Sem modo escuro automático, o site fica igual em
+   qualquer celular. "color-scheme: light" avisa o navegador disso. */

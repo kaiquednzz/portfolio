@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Barbearia · Kaique</title>
+  <meta name="description" content="Site institucional para uma barbearia de bairro, com agendamento que monta a mensagem do WhatsApp.">
+  <meta name="theme-color" content="#f1f3f5">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="A Barbearia · Kaique">
+  <meta property="og:description" content="Site institucional para uma barbearia de bairro, com agendamento que monta a mensagem do WhatsApp.">
+  <meta property="og:image" content="https://kaiquedev.pages.dev/assets/img/og.png">
+  <meta property="og:url" content="https://kaiquedev.pages.dev/projetos/barbearia/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kaiquedev.pages.dev/projetos/barbearia/">
+  <link rel="preload" href="../../assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/case.css">
+  <link rel="stylesheet" href="../../assets/css/motion.css">
+  <link rel="stylesheet" href="barbearia.css">
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="../../assets/js/case.js" defer></script>
+  <script src="barbearia.js" defer></script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../" aria-label="Kaique, página inicial">kaique<span>.</span></a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../../#escolha">Serviços</a>
+        <a href="../../#projetos" aria-current="page">Projetos</a>
+        <a href="../../#processo">Como trabalho</a>
+        <a href="../../#perguntas">Dúvidas</a>
+        <a class="btn small solid" href="../../briefing/">Começar projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="wrap">
+    <section class="case-hero" aria-labelledby="t">
+      <span class="eyebrow mono">Site institucional · São Roque/SP</span>
+      <h1 id="t">A Barbearia<span>.</span></h1>
+      <div class="row">
+        <p>Um site para uma barbearia de bairro: mostra o trabalho e leva o cliente direto para o WhatsApp, com o horário já escolhido.</p>
+        <div class="tags mono"><span>Projeto de extensão · Fatec</span><span>Em grupo</span><span>Projeto acadêmico</span></div>
+      </div>
+      <div class="nums" aria-label="Em números">
+        <div class="num"><strong data-count="4">4</strong><span>páginas, do início ao agendamento</span></div>
+        <div class="num"><strong data-count="3">3</strong><span>pessoas no time, com revisão de todos</span></div>
+        <div class="num"><strong>R$ 0</strong><span>por mês de hospedagem</span></div>
+      </div>
+    </section>
+
+    <section class="moment" aria-labelledby="m1">
+      <div class="moment-head">
+        <div><span class="eyebrow mono">Toque</span><h2 id="m1">Escolheu, a mensagem se escreve.</h2></div>
+        <p>O cliente marca o serviço e o horário. O site monta o pedido e abre o WhatsApp da barbearia pronto para enviar.</p>
+      </div>
+      <div class="booking">
+        <form class="panel" id="agenda">
+          <div class="ph"><b>A Barbearia</b><span class="mono">Agendamento</span></div>
+          <fieldset>
+            <legend><span class="mono">1</span>Serviço</legend>
+            <div class="svc">
+              <label class="chip"><input type="checkbox" name="s" value="Corte Masculino" checked><span><b>Corte Masculino</b><small>45 min · R$ 45</small></span></label>
+              <label class="chip"><input type="checkbox" name="s" value="Barba"><span><b>Barba</b><small>30 min · R$ 35</small></span></label>
+              <label class="chip"><input type="checkbox" name="s" value="Coloração"><span><b>Coloração</b><small>90 min · a partir de R$ 80</small></span></label>
+              <label class="chip"><input type="checkbox" name="s" value="Tratamento Capilar"><span><b>Tratamento Capilar</b><small>60 min · R$ 60</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="mono">2</span>Dia e horário</legend>
+            <div class="times" style="margin-bottom:8px">
+              <label class="chip"><input type="radio" name="d" value="Sexta-feira" checked><span>Sexta</span></label>
+              <label class="chip"><input type="radio" name="d" value="Sábado"><span>Sábado</span></label>
+            </div>
+            <div class="times">
+              <label class="chip"><input type="radio" name="h" value="10:00"><span>10:00</span></label>
+              <label class="chip"><input type="radio" name="h" value="14:30" checked><span>14:30</span></label>
+              <label class="chip"><input type="radio" name="h" value="17:00"><span>17:00</span></label>
+              <label class="chip"><input type="radio" name="h" value="18:30"><span>18:30</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="nome"><b>3</b>&nbsp; Seu nome</label>
+            <input id="nome" autocomplete="off" placeholder="Digite para ver a mensagem mudar" maxlength="40">
+          </div>
+        </form>
+
+        <div class="phone" aria-label="Prévia da mensagem no WhatsApp">
+          <div class="wa-h"><i aria-hidden="true">AB</i><div><b>A Barbearia</b><small>WhatsApp da barbearia</small></div></div>
+          <div class="wa-body">
+            <div class="bubble draft" id="bolha" aria-live="polite"></div>
+          </div>
+          <div class="wa-foot" aria-hidden="true"><span>Mensagem</span></div>
+        </div>
+      </div>
+      <div class="demo-actions">
+        <button class="btn solid" type="button" id="enviar">Enviar pelo WhatsApp</button>
+        <button class="linkish" type="button" id="refazer" hidden>Montar outra</button>
+        <span class="mono" id="flow-msg" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="moment" aria-labelledby="m2">
+      <div class="moment-head">
+        <div><span class="eyebrow mono">Role</span><h2 id="m2">Quatro páginas, um caminho.</h2></div>
+        <p>Cada página tem um papel: atrair, mostrar o trabalho e levar ao agendamento.</p>
+      </div>
+      <div class="story">
+        <div class="story-steps">
+          <article class="story-step on">
+            <h3>A fachada abre o site.</h3>
+            <p>Quem chega já vê onde fica e encontra o botão de agendar logo no topo.</p>
+            <div class="inline-shot"><img src="img/barb-home.webp" width="1200" height="867" loading="lazy" alt="Página inicial da barbearia, com a foto da fachada e o botão de agendar."></div>
+          </article>
+          <article class="story-step">
+            <h3>O trabalho fala por si.</h3>
+            <p>Uma galeria com fotos reais de cortes feitos na barbearia.</p>
+            <div class="inline-shot"><img src="img/barb-galeria.webp" width="1200" height="662" loading="lazy" alt="Galeria de estilos com fotos de cortes."></div>
+          </article>
+          <article class="story-step">
+            <h3>E o pedido sai em três passos.</h3>
+            <p>Serviço, horário e contato. Sem cadastro e sem senha.</p>
+            <div class="inline-shot"><img src="img/barb-agenda.webp" width="1200" height="1167" loading="lazy" alt="Página de agendamento com serviços, preços e horário de funcionamento."></div>
+          </article>
+        </div>
+        <div class="story-stage" aria-hidden="true">
+          <div class="screens">
+            <img class="on" src="img/barb-home.webp" width="1200" height="867" alt="">
+            <img src="img/barb-galeria.webp" width="1200" height="662" alt="" loading="lazy">
+            <img src="img/barb-agenda.webp" width="1200" height="1167" alt="" loading="lazy">
+          </div>
+          <div class="dots"><i class="on"></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="moment" aria-labelledby="m3">
+      <div class="moment-head">
+        <div><span class="eyebrow mono">Alterne</span><h2 id="m3">Cabe na mão.</h2></div>
+        <p>O mesmo site se reorganiza no celular, com menu compacto e botões grandes para o dedo.</p>
+      </div>
+      <div style="text-align:center">
+        <div class="switch" role="group" aria-label="Ver o site em">
+          <button type="button" aria-pressed="true" data-mode="desk">Computador</button>
+          <button type="button" aria-pressed="false" data-mode="mob">Celular</button>
+        </div>
+      </div>
+      <div class="device" id="device" data-mode="desk">
+        <img id="device-img" src="img/barb-home.webp" width="1200" height="867" alt="A página inicial da barbearia no computador.">
+      </div>
+    </section>
+
+    <details class="how">
+      <summary>Como foi feito</summary>
+      <div class="how-body">
+        <div><h3>Do wireframe ao código</h3><p>Antes de programar, o grupo desenhou as telas no Figma e validou o caminho até o agendamento.</p></div>
+        <div><h3>Trabalho em grupo</h3><p>Feito em equipe, no projeto de extensão de Design Digital da Fatec São Roque. Cada decisão passou pela revisão de todos.</p></div>
+        <div><h3>Leve de propósito</h3><p>HTML, CSS e JavaScript puros, sem custo de servidor. O agendamento usa o próprio WhatsApp da barbearia.</p></div>
+      </div>
+      <div class="how-links">
+        <a class="btn" href="https://kaiquednzz.github.io/projeto-barbearia/" target="_blank" rel="noopener">Ver o site ↗</a>
+        <a class="btn" href="https://www.figma.com/proto/kui1IzfD3kUaxoSo2w0By5/Wireframe-%E2%80%94-Sal%C3%A3o-de-Cabeleireiro?node-id=1-2&amp;t=Id30ULzt7gUYxGfu-1" target="_blank" rel="noopener">Wireframe no Figma ↗</a>
+        <a class="btn" href="https://github.com/kaiquednzz/projeto-barbearia" target="_blank" rel="noopener">Código no GitHub ↗</a>
+      </div>
+    </details>
+
+    <section class="case-cta" aria-labelledby="c">
+      <div>
+        <h2 id="c">O seu negócio precisa aparecer?</h2>
+        <p>Conte o que você faz e como os clientes chegam hoje. Eu respondo em até 1 dia útil.</p>
+      </div>
+      <a class="btn solid" href="../../briefing/?tipo=institucional">Começar o briefing <span class="arr" aria-hidden="true">→</span></a>
+    </section>
+    <nav class="case-next mono" aria-label="Outros projetos">
+      <a href="../iejb/">← IEJB</a>
+      <a href="../zuno/">Próximo: Zuno →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="../../">kaique<span>.</span></a>
+        <p>Landing pages, sites institucionais e sistemas sob medida, do rascunho ao site no ar.</p>
+      </div>
+      <div>
+        <h2>Projetos</h2>
+        <ul>
+          <li><a href="../iejb/">IEJB</a></li>
+          <li><a href="../barbearia/">A Barbearia</a></li>
+          <li><a href="../zuno/">Zuno</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="../../briefing/">Briefing</a></li>
+          <li><a href="https://wa.me/5511937106782" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://github.com/kaiquednzz" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="legal mono">
+        <span>© 2026 Kaique</span>
+        <a href="../../privacidade/">Privacidade</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+/* Zuno: preto e dourado são da marca fictícia, não meus.
+   As fontes da marca (Michroma, Cormorant Garamond, DM Sans) só carregam nesta página. */
+/* Fontes da marca, hospedadas aqui mesmo e carregadas só nesta página. */
+@font-face { font-family: "Michroma"; src: url("fonts/michroma-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+
+.case-page {
+  --client: #8a6a17; --client-bg: #080808;
+  --z-black: #080808; --z-gray: #1a1a1a; --z-gold: #c9a84c; --z-gold-l: #e2c47a; --z-white: #f5f2ed;
+  --ratio: 1200 / 658; --screens-ratio: 1200 / 683; --screens-fit: cover;
+}
+/* ---------- 1. wireframe -> site (arrastar) ---------- */
+.compare .before {
+  clip-path: inset(0 calc(100% - var(--x)) 0 0); background: #fafbfc; color: #8a94a3; font-family: var(--f-mono); font-size: clamp(7px, 1.05vw, 12px);
+  background-image: linear-gradient(#e7eaee 1px, transparent 1px), linear-gradient(90deg, #e7eaee 1px, transparent 1px); background-size: 4% 7.3%;
+}
+.wf { position: absolute; border: 1.5px dashed #9aa3b0; border-radius: 4px; display: grid; place-items: center; color: #6b7686; }
+.wf.solid { border-style: solid; background: #e9ecf0; }
+.wf.line { border: 0; background: #cfd5dd; border-radius: 3px; }
+.wf.x { background:
+  linear-gradient(to top right, transparent calc(50% - 1px), #c3cad4 50%, transparent calc(50% + 1px)),
+  linear-gradient(to bottom right, transparent calc(50% - 1px), #c3cad4 50%, transparent calc(50% + 1px)); }
+.lbl { position: absolute; color: #2f4cf0; font-family: var(--f-mono); white-space: nowrap; }
+
+/* ---------- 2. montar a marca peça por peça ---------- */
+.kit { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(16px, 3vw, 28px); align-items: stretch; }
+@media (max-width: 860px) { .kit { grid-template-columns: 1fr; } .spec { order: -1; min-height: 300px; } }
+.toggles { display: flex; flex-direction: column; gap: 10px; }
+.tg { all: unset; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); transition: border-color 250ms var(--ease), transform 250ms var(--ease); }
+.tg:hover { transform: translateY(-2px); }
+.tg:focus-visible { outline: 2px solid var(--pencil); outline-offset: 3px; }
+.tg .sw { grid-row: span 2; width: 40px; height: 24px; border-radius: 999px; background: var(--line-strong); position: relative; transition: background 250ms var(--ease); }
+.tg .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform 250ms var(--ease); }
+.tg[aria-pressed="true"] { border-color: var(--client); }
+.tg[aria-pressed="true"] .sw { background: var(--z-gold); }
+.tg[aria-pressed="true"] .sw::after { transform: translateX(16px); }
+.tg b { font-weight: 700; }
+.tg small { color: var(--soft); font-size: .85rem; line-height: 1.35; }
+.kit-foot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+
+.spec {
+  --bg: #ffffff; --fg: #2a2a2a; --accent: #2a2a2a; --sub: #555; --btn: #2a2a2a;
+  --f1: Arial, Helvetica, sans-serif; --f2: Arial, Helvetica, sans-serif; --f3: Arial, Helvetica, sans-serif;
+  --pad: 22px; --gap: 8px; --track: 0;
+  border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg); min-height: 360px;
+  padding: var(--pad); display: flex; flex-direction: column; gap: var(--gap); overflow: hidden; container-type: inline-size;
+  transition: background 600ms var(--ease), color 600ms var(--ease), padding 600ms var(--ease), gap 600ms var(--ease);
+}
+.spec.cores { --bg: radial-gradient(120% 90% at 80% 20%, #2a2418 0%, var(--z-black) 60%); --fg: var(--z-white); --accent: var(--z-gold); --sub: rgba(245,242,237,.78); --btn: var(--z-gold); border-color: transparent; }
+.spec.cores { background: var(--bg); }
+.spec.tipo { --f1: "Michroma", sans-serif; --f2: "Cormorant Garamond", Georgia, serif; --f3: "DM Sans", sans-serif; }
+.spec.espaco { --pad: clamp(24px, 6cqi, 56px); --gap: 18px; --track: .3em; }
+.spec .logo { font: 400 .95rem/1 var(--f1); letter-spacing: var(--track); display: flex; justify-content: space-between; align-items: center; transition: letter-spacing 600ms var(--ease); }
+.spec .logo small { font: 400 .78rem/1 var(--f3); letter-spacing: 0; opacity: .8; }
+.spec .eb { font: 500 1rem/1.2 var(--f2); margin-top: auto; opacity: .9; }
+.spec .hl { font: 600 clamp(1.8rem, 8cqi, 3.4rem)/1.02 var(--f2); color: var(--accent); margin: 0; transition: color 600ms var(--ease); text-wrap: balance; }
+.spec .sb { font: 500 clamp(1rem, 3cqi, 1.3rem)/1.35 var(--f2); color: var(--sub); margin: 0; max-width: 32ch; }
+.spec .bt { align-self: flex-start; font: 400 .9rem/1 var(--f3); padding: 13px 20px; border: 1.5px solid var(--btn); color: var(--fg); margin-bottom: auto; margin-top: 6px; }
+.palette { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+@media (max-width: 560px) { .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.palette div { display: grid; gap: 6px; }
+.palette i { display: block; height: 44px; border-radius: 8px; border: 1px solid var(--line-strong); }
+.palette span { color: var(--soft); }
+
