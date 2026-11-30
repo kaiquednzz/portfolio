@@ -40,6 +40,7 @@ _headers                 cabeçalhos de segurança e cache do Cloudflare Pages
 - **Cabeçalho e rodapé repetidos em cada página.** É o preço de não ter build. Mudou o menu? Mude nos 6 arquivos (`index.html`, os 3 cases, `briefing/` e `privacidade/`).
 - **Cor dos clientes fica no case, não nos tokens.** O vermelho da IEJB e o dourado da Barbearia e da Zuno são deles. O site em si só usa a paleta da Prancheta.
 - **Só tema claro, de propósito.** A identidade é a Prancheta, uma folha de papel. O site não troca para escuro quando o celular está no modo escuro.
+- **Movimento sem sequestrar a rolagem.** Rolagem suave nas âncoras, transição entre páginas com View Transitions (o título do projeto voa do card para o case), vidro líquido no cabeçalho e peças flutuando na abertura. Tudo anima só transform e opacity, pausa fora da tela e desliga com "reduzir movimento".
 - **Contraste AA conferido.** Lápis azul sobre o papel 5,5:1, texto secundário 7,1:1. O dourado dos clientes foi escurecido para servir como texto.
 
 ## Rodar no computador

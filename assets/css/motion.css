@@ -5,6 +5,37 @@
    invisível depende da classe .js, que o main.js coloca no <html>.
    ===================================================================== */
 
+/* ---------- Rolagem suave ----------
+   Clicar em "Ver projetos" desliza até a seção em vez de pular. */
+html { scroll-behavior: smooth; }
+
+/* ---------- Transição entre páginas ----------
+   Navegar de uma página para outra vira uma animação, sem JavaScript:
+   o navegador fotografa a página velha e a nova e anima entre as duas.
+   Elementos com o mesmo view-transition-name nas duas páginas (o título do
+   projeto no card da home e o título gigante do case) voam de uma posição
+   para a outra. O cabeçalho tem nome próprio e fica parado.
+   Funciona no Chrome, Edge e Safari recentes; nos outros, a troca é normal. */
+@view-transition { navigation: auto; types: pagina; }
+html:active-view-transition-type(pagina)::view-transition-old(root) { animation: sai 260ms var(--ease) both; }
+html:active-view-transition-type(pagina)::view-transition-new(root) { animation: entra 520ms var(--ease) 60ms both; }
+html:active-view-transition-type(pagina)::view-transition-group(*) { animation-duration: 650ms; animation-timing-function: var(--ease); }
+@keyframes sai   { to   { opacity: 0; transform: translateY(-14px) scale(0.985); } }
+@keyframes entra { from { opacity: 0; transform: translateY(22px); } }
+
+/* ---------- Flutuar ----------
+   Movimento lento e contínuo, só transform. Fica em pausa enquanto a
+   abertura está fora da tela (classe .is-paused, via main.js). */
+@keyframes flutua {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+  50%      { transform: translate3d(0, -14px, 0) rotate(calc(var(--rot, 0deg) * -1)); }
+}
+.piece { animation: flutua var(--dur, 8s) ease-in-out var(--delay, 0s) infinite; will-change: transform; }
+.p-browser { --rot: -2deg; } .p-chip { --rot: 3deg; } .p-swatch { --rot: -4deg; } .p-cursor { --rot: 6deg; }
+.float-zone.is-paused .piece { animation-play-state: paused; }
+.float-zone .orb { animation: respira 12s ease-in-out infinite; }
+@keyframes respira { 50% { transform: scale(1.12) translate(4%, -3%); } }
+
 /* ---------- Abertura: a página "se desenha" ---------- */
 @keyframes draw  { from { transform: scaleX(0); } }
 @keyframes rise  { from { transform: translateY(105%); } }
@@ -71,4 +102,8 @@
     transition-duration: 1ms !important; transition-delay: 0ms !important;
   }
   html { scroll-behavior: auto !important; }
+  .piece, .float-zone .orb { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
 }

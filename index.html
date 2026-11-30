@@ -33,7 +33,7 @@
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap glass">
       <a class="brand" href="./" aria-label="Kaique, página inicial">kaique<span>.</span></a>
       <nav class="site-nav" aria-label="Principal">
         <a href="#escolha">Serviços</a>
@@ -53,11 +53,24 @@
 
       <h1 id="hero-title">
         <span class="line"><span style="--i:0">Crio sites</span></span>
-        <span class="line"><span style="--i:1">para quem quer</span></span>
-        <span class="line"><span style="--i:2">ser <em>escolhido.</em></span></span>
+        <span class="line"><span style="--i:1">para quem</span></span>
+        <span class="line"><span style="--i:2">quer ser</span></span>
+        <span class="line"><span style="--i:3"><em>escolhido.</em></span></span>
       </h1>
 
-      <span class="note n1 mono" aria-hidden="true">do rascunho ao site no ar</span>
+      <!-- Peças que flutuam ao lado do título: um site "se montando" no ar.
+           Só aparecem em telas largas; no celular o título ocupa tudo. -->
+      <div class="float-zone" id="float-zone" aria-hidden="true">
+        <span class="orb"></span>
+        <div class="piece glass p-browser" style="--depth:1.4;--dur:9s">
+          <div class="pb-bar"><b></b><b></b><b></b></div>
+          <div class="pb-body"><i class="w60"></i><i class="w90 strong"></i><i class="w40 pill"></i><div class="pb-row"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="piece glass p-chip" style="--depth:2.2;--dur:7s;--delay:-2s"><span class="dot"></span>Proposta enviada</div>
+        <div class="piece glass p-swatch" style="--depth:0.8;--dur:11s;--delay:-5s"><i style="background:#2f4cf0"></i><i style="background:#12151a"></i><i style="background:#dfe5ff"></i></div>
+        <svg class="piece p-cursor" style="--depth:2.8;--dur:6s;--delay:-1s" viewBox="0 0 24 24" width="28" height="28"><path d="M4 3l7 17 2.5-7L21 10.5z" fill="#12151a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="piece note-tag mono" style="--depth:0.5;--dur:10s">do rascunho ao site no ar</span>
+      </div>
 
       <div class="hero-row">
         <p class="lead">Eu sou o <strong>Kaique</strong>. Faço landing pages, sites institucionais e sistemas com login e banco de dados, pensados para o seu cliente encontrar você e confiar em você.</p>
@@ -149,8 +162,8 @@
             <img src="projetos/iejb/img/hub-celular.webp" width="1400" height="956" loading="lazy" alt="O app da IEJB aberto em três celulares, com escala, avisos e agenda.">
           </div>
           <div class="body">
-            <span class="kind mono">Site + sistema sob medida</span>
-            <h3>IEJB</h3>
+            <span class="kind mono" style="view-transition-name:tipo-iejb">Site + sistema sob medida</span>
+            <h3 style="view-transition-name:titulo-iejb">IEJB</h3>
             <p>A igreja vivia em planilhas e grupos de WhatsApp. Hoje tem site no topo do Google e um app que organiza tudo.</p>
             <div class="stats" aria-label="Resultados">
               <div><strong>1º</strong><span>no Google para “iejb”</span></div>
@@ -164,8 +177,8 @@
             <img src="projetos/barbearia/img/barb-home.webp" width="1200" height="867" loading="lazy" alt="Página inicial da barbearia, com a fachada e o botão de agendar.">
           </div>
           <div class="body">
-            <span class="kind mono">Site institucional · Projeto acadêmico</span>
-            <h3>A Barbearia</h3>
+            <span class="kind mono" style="view-transition-name:tipo-barbearia">Site institucional · Projeto acadêmico</span>
+            <h3 style="view-transition-name:titulo-barbearia">A Barbearia</h3>
             <p>O cliente escolhe o serviço e o horário, e a mensagem do WhatsApp já sai pronta.</p>
             <span class="go">Ver o case <span aria-hidden="true">→</span></span>
           </div>
@@ -173,11 +186,11 @@
         <a class="project reveal" style="--d:2;--client:#080808" href="projetos/zuno/">
           <div class="shot">
             <img src="projetos/zuno/img/zuno-hero.webp" width="1200" height="658" loading="lazy" alt="Topo da página da Zuno, com fundo preto, título dourado e uma bateria.">
-            <span class="flag mono">Marca fictícia</span>
+            <span class="flag glass mono">Marca fictícia</span>
           </div>
           <div class="body">
-            <span class="kind mono">Landing page · Estudo de marca</span>
-            <h3>Zuno</h3>
+            <span class="kind mono" style="view-transition-name:tipo-zuno">Landing page · Estudo de marca</span>
+            <h3 style="view-transition-name:titulo-zuno">Zuno</h3>
             <p>Uma marca premium criada do zero, para mostrar o que cor, letra e espaço fazem por um produto.</p>
             <span class="go">Ver o case <span aria-hidden="true">→</span></span>
           </div>
