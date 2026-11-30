@@ -79,8 +79,10 @@
 .linkish:hover { color: var(--ink); }
 .linkish:focus-visible { outline: 2px solid var(--pencil); outline-offset: 3px; }
 
-/* ---------- Título de seção ---------- */
+/* ---------- Título de seção ----------
+   Só o título, grande, sem subtítulo nem régua: o conteúdo explica o resto. */
 .sec { padding-block: var(--section) 0; }
+.sec-title { margin-bottom: clamp(28px, 4vw, 48px); }
 .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
 .sec-head p { color: var(--soft); max-width: 42ch; justify-self: end; }
 @media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } .sec-head p { justify-self: start; } }
@@ -89,13 +91,16 @@
 .rule { height: 1px; background: var(--ink); transform-origin: left; }
 .rule.pencil { background: var(--pencil); width: 120px; margin-top: 16px; height: 2px; }
 
-/* ---------- Rodapé ---------- */
-.site-footer { border-top: 1px solid var(--line-strong); margin-top: var(--section); padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); }
-.site-footer .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
-@media (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr; gap: 24px; } }
-.site-footer p { color: var(--soft); max-width: 36ch; margin-top: 10px; font-size: 0.95rem; }
-.site-footer h2 { font: 700 0.75rem/1 var(--f-mono); letter-spacing: 0.04em; color: var(--soft); margin-bottom: 12px; text-transform: none; }
-.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.site-footer li a { display: inline-flex; min-height: 36px; align-items: center; text-decoration: none; }
-.site-footer li a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.site-footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 20px; color: var(--soft); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+/* ---------- Rodapé: uma linha só ----------
+   O HTML ainda tem os grupos "Navegar" e "Contato" (bom para leitor de tela),
+   mas na tela tudo vira uma fileira de links. Os títulos dos grupos ficam
+   só para leitor de tela, e a frase de apresentação some. */
+.site-footer { border-top: 1px solid var(--line-strong); margin-top: var(--section); padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(16px, 3vw, 32px); }
+.site-footer .wrap > div:first-child { margin-right: auto; }
+.site-footer p { display: none; }
+.site-footer h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2vw, 22px); }
+.site-footer li a, .site-footer .legal a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; color: var(--soft); font-size: 0.92rem; }
+.site-footer li a:hover, .site-footer .legal a:hover { color: var(--ink); }
+.site-footer .legal { width: 100%; border-top: 1px solid var(--line); padding-top: 8px; color: var(--soft); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }

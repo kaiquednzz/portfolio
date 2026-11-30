@@ -49,8 +49,32 @@ document.documentElement.classList.add("js");
     }
   }
 
-  // Elementos com .reveal aparecem uma vez quando entram na tela.
-  const alvos = document.querySelectorAll(".reveal");
+  // Títulos .split: cada palavra vira <span class="w"><span>palavra</span></span>
+  // para subir sozinha (ver motion.css). O texto continua o mesmo para leitor
+  // de tela, porque só acrescentamos caixas em volta das palavras.
+  document.querySelectorAll(".split").forEach((titulo) => {
+    let i = 0;
+    const embrulha = (no) => {
+      [...no.childNodes].forEach((filho) => {
+        if (filho.nodeType === 1) return embrulha(filho);
+        if (filho.nodeType !== 3 || !filho.textContent.trim()) return;
+        const pedacos = filho.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        pedacos.forEach((p) => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.append(p); return; }
+          const w = document.createElement("span"), dentro = document.createElement("span");
+          w.className = "w"; dentro.textContent = p; dentro.style.setProperty("--i", i++);
+          w.append(dentro); frag.append(w);
+        });
+        filho.replaceWith(frag);
+      });
+    };
+    embrulha(titulo);
+  });
+
+  // Elementos com .reveal (e títulos .split) aparecem uma vez quando entram na tela.
+  const alvos = document.querySelectorAll(".reveal, .split");
   if (!("IntersectionObserver" in window) || reduz) {
     alvos.forEach((el) => el.classList.add("is-in"));
   } else {
@@ -62,7 +86,63 @@ document.documentElement.classList.add("js");
     alvos.forEach((el) => io.observe(el));
   }
 
-  // "Como eu trabalho": os passos acendem em ordem e a linha cresce até eles.
+  // Cards que inclinam em 3D seguindo o mouse (.tilt). No máximo 6 graus.
+  if (temMouse && !reduz) {
+    document.querySelectorAll(".tilt").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.classList.add("is-tilting");
+        el.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (y * -6).toFixed(2) + "deg");
+      });
+      el.addEventListener("pointerleave", () => {
+        el.classList.remove("is-tilting");
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+    });
+
+    // Botões magnéticos (.magnet): andam até 8px na direção do mouse.
+    document.querySelectorAll(".magnet").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty("--bx", ((e.clientX - r.left) / r.width - 0.5) * 16 + "px");
+        btn.style.setProperty("--by", ((e.clientY - r.top) / r.height - 0.5) * 16 + "px");
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.setProperty("--bx", "0px");
+        btn.style.setProperty("--by", "0px");
+      });
+    });
+  }
+
+  // Sobre mim, "com o que eu construo": escolher um ícone troca a frase.
+  // Hover já escolhe (computador); toque e teclado escolhem pelo clique.
+  const stack = document.querySelector(".stack");
+  if (stack) {
+    const frase = document.getElementById("stack-frase");
+    const tools = [...stack.querySelectorAll(".tool")];
+    const escolhe = (t) => {
+      if (t.getAttribute("aria-pressed") === "true") return;
+      tools.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+      const nome = document.createElement("strong");
+      nome.textContent = t.querySelector(".sr-only").textContent;
+      frase.replaceChildren(nome, " " + t.dataset.frase);
+      frase.classList.remove("troca"); void frase.offsetWidth; frase.classList.add("troca");
+    };
+    tools.forEach((t) => {
+      t.addEventListener("click", () => escolhe(t));
+      if (temMouse) t.addEventListener("pointerenter", () => escolhe(t));
+    });
+    if (reduz || !("IntersectionObserver" in window)) stack.classList.add("is-in");
+    else {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { stack.classList.add("is-in"); io.disconnect(); } }, { threshold: 0.3 });
+      io.observe(stack);
+    }
+  }
+
+  // "Como funciona": os passos acendem em ordem e a linha cresce até eles.
   // No computador os quatro estão lado a lado, então acendem em sequência
   // quando a lista aparece. No celular, um embaixo do outro, cada passo
   // acende quando passa pelo meio da tela, acompanhando a rolagem.
