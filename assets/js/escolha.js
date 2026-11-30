@@ -1,5 +1,5 @@
 /* =====================================================================
-   escolha.js: a escolha imersiva da home ("O que você tem em mente?").
+   escolha.js: a escolha imersiva da home ("O que você precisa?").
 
    Sem JavaScript, cada card é um link comum para o briefing.
    Com JavaScript, o clique é interceptado: o card "vira" um palco
@@ -18,8 +18,8 @@
     landing: {
       eyebrow: "Landing page",
       titulo: "Uma página, um objetivo.",
-      desc: "Para quem quer vender um produto, divulgar um serviço ou captar contatos sem rodeio.",
-      itens: ["Texto pensado para levar à ação", "Formulário ou botão de WhatsApp", "Rápida no celular", "Pronta para anúncios e para o Google"],
+      desc: "Para vender, divulgar ou captar contatos.",
+      itens: ["Feita para levar à ação", "Botão de WhatsApp ou formulário", "Rápida no celular"],
       url: "estudioambar.com.br",
       cta: "Quero uma landing page",
       classe: "s-landing",
@@ -35,8 +35,8 @@
     institucional: {
       eyebrow: "Site institucional",
       titulo: "O seu negócio, bem apresentado.",
-      desc: "Para empresas e profissionais que precisam ser encontrados no Google e passar confiança antes do primeiro contato.",
-      itens: ["Algumas páginas: serviços, sobre e contato", "Localização e horários sempre à vista", "Feito para aparecer nas buscas da sua cidade", "Fácil de atualizar depois"],
+      desc: "Para ser encontrado no Google e passar confiança.",
+      itens: ["Serviços, sobre e contato", "Aparece nas buscas da sua cidade", "Fácil de atualizar"],
       url: "ribeirocontabil.com.br",
       cta: "Quero um site institucional",
       classe: "s-inst",
@@ -53,8 +53,8 @@
     sistema: {
       eyebrow: "Sistema sob medida",
       titulo: "Do jeito que você trabalha.",
-      desc: "Para quem ainda organiza o negócio em planilhas, cadernos ou grupos de WhatsApp e quer tudo em um só lugar.",
-      itens: ["Login com níveis de acesso", "Banco de dados seguro", "Telas feitas para o seu processo", "Funciona no celular e no computador"],
+      desc: "Para trocar planilhas e grupos por um lugar só.",
+      itens: ["Login com níveis de acesso", "Banco de dados seguro", "No celular e no computador"],
       url: "app.agendaja.com.br",
       cta: "Quero um sistema",
       classe: "s-sys",
@@ -70,8 +70,8 @@
     ajuda: {
       eyebrow: "Ainda não sei",
       titulo: "Descobrimos juntos.",
-      desc: "O briefing faz as perguntas certas, uma de cada vez. Com as respostas, eu indico o que faz mais sentido para você e quanto custa.",
-      itens: ["Leva cerca de 10 minutos", "Sem termos técnicos", "Resposta em até 1 dia útil", "Sem compromisso"],
+      desc: "Responda o briefing e eu indico o melhor caminho.",
+      itens: ["Cerca de 10 minutos", "Resposta em até 1 dia útil", "Sem compromisso"],
       url: "conversa no briefing",
       cta: "Responder o briefing",
       classe: "s-help",

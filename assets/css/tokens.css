@@ -9,9 +9,9 @@
    do visitante enviado ao Google. "swap" mostra o texto na hora com a
    fonte do sistema e troca quando a fonte chega. */
 @font-face {
-  font-family: "Syne";
-  src: url("../fonts/syne.woff2") format("woff2");
-  font-weight: 400 800;
+  font-family: "Inter Tight";
+  src: url("../fonts/inter-tight.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
@@ -34,17 +34,17 @@
   --paper: #f1f3f5;
   --paper-2: #e6e9ed;
   --card: #ffffff;
-  --ink: #12151a;
-  --soft: #4a525e;        /* texto secundário: 7,1:1 sobre o papel */
-  --line: rgba(18, 21, 26, 0.09);
-  --line-strong: rgba(18, 21, 26, 0.2);
+  --ink: #0d1014;
+  --soft: #3a414c;        /* texto secundário: 9,2:1 sobre o papel */
+  --line: rgba(13, 16, 20, 0.12);
+  --line-strong: rgba(13, 16, 20, 0.24);
   --pencil: #2f4cf0;      /* 5,5:1 sobre o papel, passa como texto (mínimo AA: 4,5:1) */
   --on-pencil: #ffffff;
   --wire: #8b95a3;        /* traço de rascunho (wireframe) */
 
-  /* Tipografia: "Marcador". Syne nos títulos, Manrope no texto e
+  /* Tipografia: "Marcador". Inter Tight nos títulos (compacta e firme, lê bem grande), Manrope no texto e
      JetBrains Mono nas anotações. */
-  --f-display: "Syne", "Arial Black", system-ui, sans-serif;
+  --f-display: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
   --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 

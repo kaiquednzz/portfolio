@@ -1,61 +1,34 @@
-# Portfólio · Kaique
+# kaique.
 
-Site pessoal para apresentar o meu trabalho e receber pedidos de projeto pelo briefing.
-HTML, CSS e JavaScript puros: sem framework, sem biblioteca e sem etapa de build.
-O que está na pasta é exatamente o que vai para o ar.
+Meu portfólio de desenvolvedor web: sites e sistemas sob medida, do rascunho ao ar.
 
-## Antes de publicar
+**[kaiquedev.pages.dev](https://kaiquedev.pages.dev)**
 
-- [x] WhatsApp e e-mail preenchidos (`index.html`, `projetos/*/index.html`, `privacidade/index.html`).
-- [ ] Se o endereço do Cloudflare não for `kaiquedev.pages.dev`, trocar em todos os arquivos (busca e substitui): `canonical`, `og:url`, `og:image`, `robots.txt` e `sitemap.xml`.
-- [x] Prazos da política de privacidade confirmados: 12 meses para apagar dados e 15 dias para responder pedidos.
+![Prévia do site](assets/img/og.png)
 
-## Estrutura
+## O que tem aqui
 
-```
-index.html               home: abertura, escolha, projetos, processo, sobre, dúvidas, convite
-projetos/<nome>/         uma pasta por case, com index.html, CSS, JS e imagens próprios
-briefing/                o formulário do Tally (única página que carrega algo de fora)
-privacidade/             aviso de privacidade (LGPD)
-404.html                 página de erro (usa caminhos absolutos, porque aparece em qualquer URL)
-assets/css/
-  tokens.css             cores, fontes, espaços e durações. Mudou aqui, mudou o site todo
-  base.css               reset, tipografia, foco
-  components.css         cabeçalho, botões, título de seção, rodapé
-  home.css / case.css / pages.css   estilos de cada tipo de página
-  motion.css             todas as animações e o modo de menos movimento
-assets/js/
-  main.js                vale para todas as páginas (cabeçalho, revelar ao rolar, passos)
-  escolha.js             a escolha imersiva da home
-  case.js                o que todo case tem (números, arrastar, tela que troca)
-assets/fonts/            Syne, Manrope e JetBrains Mono em woff2, hospedadas aqui
-_headers                 cabeçalhos de segurança e cache do Cloudflare Pages
-```
+- **Escolha interativa.** Na home, você escolhe o tipo de projeto e um site de exemplo se monta na sua frente, do rascunho ao pronto.
+- **Cases para mexer.** Cada projeto tem uma página curta onde dá para arrastar, tocar e ver como ele funciona: [IEJB](https://kaiquedev.pages.dev/projetos/iejb/), [A Barbearia](https://kaiquedev.pages.dev/projetos/barbearia/) e [Zuno](https://kaiquedev.pages.dev/projetos/zuno/).
+- **Briefing.** Um formulário que já chega com o tipo de projeto marcado.
 
-## Decisões que valem lembrar
+## Como foi feito
 
-- **Funciona sem JavaScript.** Os cards da escolha são links para o briefing; o JS só troca o clique pela animação. Tudo que começa invisível depende da classe `.js` no `<html>`.
-- **Caminhos relativos** (`assets/...`, `../../assets/...`) em todas as páginas, exceto a 404. Assim o site abre igual no Cloudflare, numa prévia e direto do computador.
-- **Sem nada de terceiros fora do briefing.** Fontes no próprio site, sem Google Fonts, sem analytics e sem cookies. A `Content-Security-Policy` em `_headers` garante isso: só `/briefing/` libera o `tally.so`.
-- **Cabeçalho e rodapé repetidos em cada página.** É o preço de não ter build. Mudou o menu? Mude nos 6 arquivos (`index.html`, os 3 cases, `briefing/` e `privacidade/`).
-- **Cor dos clientes fica no case, não nos tokens.** O vermelho da IEJB e o dourado da Barbearia e da Zuno são deles. O site em si só usa a paleta da Prancheta.
-- **Só tema claro, de propósito.** A identidade é a Prancheta, uma folha de papel. O site não troca para escuro quando o celular está no modo escuro.
-- **Movimento sem sequestrar a rolagem.** Rolagem suave nas âncoras, transição entre páginas com View Transitions (o título do projeto voa do card para o case), vidro líquido no cabeçalho e peças flutuando na abertura. Tudo anima só transform e opacity, pausa fora da tela e desliga com "reduzir movimento".
-- **Contraste AA conferido.** Lápis azul sobre o papel 5,5:1, texto secundário 7,1:1. O dourado dos clientes foi escurecido para servir como texto.
+HTML, CSS e JavaScript puros. Sem framework, sem biblioteca e sem etapa de build: o que está no repositório é o que vai para o ar, no Cloudflare Pages.
+
+- **Movimento com propósito.** View Transitions entre páginas, animações guiadas pela rolagem e vidro no estilo Apple, tudo respeitando quem prefere menos movimento.
+- **Funciona sem JavaScript.** O JS só acrescenta animação. Sem ele, todo link e todo conteúdo continuam lá.
+- **Acessível.** Contraste AA, foco visível, navegação por teclado e textos alternativos.
+- **Privado por padrão.** Fontes hospedadas no próprio site, sem analytics e sem cookies. Uma Content-Security-Policy garante que nada de fora carrega, exceto o formulário do briefing.
 
 ## Rodar no computador
-
-Qualquer servidor estático serve. Com Python:
 
 ```
 python -m http.server 8000
 ```
 
-e abrir `http://localhost:8000`. O arquivo `_headers` só tem efeito no Cloudflare.
+E abrir `http://localhost:8000`.
 
-## Publicar no Cloudflare Pages
+## Contato
 
-1. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → escolher este repositório.
-2. Framework preset: **None**. Build command: **vazio**. Build output directory: **/** (a raiz).
-3. Nome do projeto: `kaiquedev` (vira `kaiquedev.pages.dev`; se o nome estiver ocupado, ajuste os links do checklist acima).
-4. Cada push na `main` publica sozinho. Cada outra branch ganha uma URL de prévia.
+[WhatsApp](https://wa.me/5511937106782) · [E-mail](mailto:kaiquednzz@gmail.com) · [Começar um projeto](https://kaiquedev.pages.dev/briefing/)

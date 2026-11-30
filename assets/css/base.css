@@ -24,13 +24,13 @@ p { margin: 0; }
 
 h1, h2, h3 {
   font-family: var(--f-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
   margin: 0;
   text-wrap: balance;
 }
-h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+h2 { font-size: clamp(2.2rem, 5.2vw, 4rem); }
 
 /* Foco sempre visível, no padrão do lápis azul. */
 :focus-visible { outline: 2px solid var(--pencil); outline-offset: 3px; border-radius: 4px; }
