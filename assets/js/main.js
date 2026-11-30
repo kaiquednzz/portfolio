@@ -18,6 +18,37 @@ document.documentElement.classList.add("js");
     marca();
   }
 
+  // Vidro do cabeçalho: o reflexo de luz acompanha o mouse.
+  const vidro = header && header.querySelector(".wrap");
+  const temMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (vidro && temMouse && !reduz) {
+    vidro.addEventListener("pointermove", (e) => {
+      const r = vidro.getBoundingClientRect();
+      vidro.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+    });
+  }
+
+  // Peças flutuando na abertura: parallax leve com o mouse e pausa fora da tela.
+  const zona = document.getElementById("float-zone");
+  if (zona && !reduz) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => zona.classList.toggle("is-paused", !e.isIntersecting)).observe(zona);
+    }
+    if (temMouse) {
+      let quadro = 0;
+      addEventListener("pointermove", (e) => {
+        if (quadro) return; // no máximo uma atualização por quadro de tela
+        quadro = requestAnimationFrame(() => {
+          quadro = 0;
+          if (zona.classList.contains("is-paused")) return;
+          const x = (e.clientX / innerWidth - 0.5) * 12, y = (e.clientY / innerHeight - 0.5) * 12;
+          zona.style.setProperty("--px", x.toFixed(2));
+          zona.style.setProperty("--py", y.toFixed(2));
+        });
+      }, { passive: true });
+    }
+  }
+
   // Elementos com .reveal aparecem uma vez quando entram na tela.
   const alvos = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window) || reduz) {

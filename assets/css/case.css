@@ -57,7 +57,7 @@
 .story-step h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.1; letter-spacing: -0.015em; }
 .story-step p { color: var(--soft); max-width: 34ch; }
 .story-step .inline-shot { display: none; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); margin-top: 8px; }
-.story-stage { position: sticky; top: max(84px, calc(50vh - 220px)); align-self: start; }
+.story-stage { position: sticky; top: max(96px, calc(50vh - 220px)); align-self: start; }
 .screens { position: relative; aspect-ratio: var(--screens-ratio, 16 / 10); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--client-bg, var(--paper-2)); }
 .screens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--screens-fit, contain); object-position: top; opacity: 0; transform: scale(1.03); transition: opacity 500ms var(--ease), transform 700ms var(--ease); }
 .screens img.fit { object-fit: contain; object-position: center; }
@@ -99,3 +99,4 @@ details.how[open] summary::after { transform: rotate(45deg); }
 .case-next a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .case-next a:hover { color: var(--ink); }
 .case-page .site-footer { margin-top: 0; }
+.compare .tag.glass { background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5)); color: var(--ink); }
