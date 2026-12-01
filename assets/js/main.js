@@ -7,6 +7,15 @@
 // começar escondido para depois aparecer (ver .js .reveal em motion.css).
 document.documentElement.classList.add("js");
 
+// A lente de vidro da navegação mora em glass.js, ao lado deste arquivo. Carregada
+// daqui para as sete páginas pegarem sem cada HTML precisar de mais uma tag.
+if (document.currentScript) {
+  const g = document.createElement("script");
+  g.src = document.currentScript.src.replace(/main\.js(\?.*)?$/, "glass.js");
+  g.defer = true;
+  document.head.append(g);
+}
+
 (() => {
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 

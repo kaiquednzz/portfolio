@@ -16,6 +16,21 @@
     document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach((a) => { a.href += "?tipo=" + tipo; });
   }
 
+  // Vindo do laboratório da home: mostra o que o visitante já descobriu.
+  // Só valores conhecidos entram (lista fixa abaixo) e tudo vai por textContent.
+  const LAB = {
+    clientes: { caso: "Poucos clientes me encontram e me chamam.", sw: { foco: "Uma página com um objetivo só", zap: "WhatsApp sempre à mão", prova: "Prova de quem já gostou à vista" } },
+    imagem: { caso: "Meu negócio precisa passar mais confiança.", sw: { onde: "Mostrar onde fica", faz: "Mostrar o que faço", confia: "Mostrar por que confiar" } },
+    rotina: { caso: "Faço tudo na mão e as coisas se perdem.", sw: { junta: "Juntar tudo num lugar só", lembrete: "Lembrar o cliente sozinho", equipe: "Mais de uma pessoa usa" } }
+  };
+  const params = new URLSearchParams(location.search), lab = LAB[params.get("lab")], box = document.getElementById("contexto");
+  if (lab && box) {
+    document.getElementById("ctx-caso").textContent = lab.caso;
+    const itens = (params.get("sw") || "").split(".").filter((k) => lab.sw[k]);
+    document.getElementById("ctx-lista").replaceChildren(...itens.map((k) => Object.assign(document.createElement("li"), { textContent: lab.sw[k] })));
+    box.hidden = false;
+  }
+
   // O script do Tally preenche o src do iframe e ajusta a altura sozinho.
   const s = document.createElement("script");
   s.src = "https://tally.so/widgets/embed.js";

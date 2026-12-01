@@ -64,14 +64,7 @@ a:hover > .go, a:hover .body > .go, a:focus-visible .go { background: var(--penc
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 48px); align-items: start;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-l); padding: clamp(18px, 3vw, 32px);
 }
-@media (max-width: 860px) { .stage { grid-template-columns: 1fr; } .stage .info { order: 2; } }
-.stage .info h3 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1; margin: 10px 0 12px; }
-.stage .info h3:focus { outline: none; }
-.stage .info p { color: var(--soft); margin-bottom: 18px; }
-.stage .info ul { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
-.stage .info li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 0.95rem; }
-.stage .info li::before { content: "+"; font-family: var(--f-mono); color: var(--pencil); }
-.stage .row-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
+.stage .row-links { display: flex; gap: 18px; flex-wrap: wrap; }
 .phase-label { display: flex; align-items: center; gap: 8px; color: var(--pencil); margin-top: 8px; min-height: 1.5em; }
 .phase-label .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 

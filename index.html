@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/lab.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/escolha.js" defer></script>
@@ -36,7 +37,7 @@
     <div class="wrap glass">
       <a class="brand" href="./" aria-label="Kaique, página inicial">kaique<span>.</span></a>
       <nav class="site-nav" aria-label="Principal">
-        <a href="#escolha">Serviços</a>
+        <a href="#escolha">Experimente</a>
         <a href="#projetos">Projetos</a>
         <a href="#processo">Como funciona</a>
         <a href="#perguntas">Dúvidas</a>
@@ -70,61 +71,76 @@
       <div class="hero-row">
         <p class="lead">Eu sou o <strong>Kaique</strong>. Faço sites e sistemas sob medida, do rascunho ao ar.</p>
         <div class="actions">
-          <a class="btn solid magnet" href="#escolha">Começar projeto <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn solid magnet" href="#escolha">Descobrir o que você precisa <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn" href="#projetos">Ver projetos</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. O QUE VOCÊ PRECISA? Sem JavaScript, cada card é um link direto para o briefing. -->
+    <!-- 2. LABORATÓRIO: o visitante parte do problema, experimenta e descobre o que precisa.
+         Sem JavaScript, cada card é um link direto para o briefing. -->
     <section class="sec wrap" id="escolha" aria-labelledby="escolha-title">
-      <h2 class="sec-title split" id="escolha-title">O que você precisa?</h2>
+      <h2 class="sec-title split" id="escolha-title">O que está te atrapalhando?</h2>
+      <p class="sec-lead">Escolha o que mais se parece com você. Aqui você experimenta, não lê.</p>
 
       <div class="cards" id="cards">
-        <a class="card tilt reveal" style="--d:0" href="briefing/?tipo=landing" data-tipo="landing">
+        <a class="card tilt reveal" style="--d:0" href="briefing/?tipo=landing" data-lab="clientes">
           <div class="thumb" aria-hidden="true"><i style="width:40%"></i><i style="height:28px"></i><i style="width:70%"></i><i></i></div>
-          <h3>Landing page</h3>
-          <p>Uma página, um objetivo.</p>
+          <h3>Poucos clientes me encontram</h3>
+          <p>Quero ser achado e chamado.</p>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="card tilt reveal" style="--d:1" href="briefing/?tipo=institucional" data-tipo="institucional">
+        <a class="card tilt reveal" style="--d:1" href="briefing/?tipo=institucional" data-lab="imagem">
           <div class="thumb" aria-hidden="true"><i></i><i style="height:22px;width:60%"></i><i style="width:30%"></i><i style="width:85%"></i></div>
-          <h3>Site institucional</h3>
-          <p>O seu negócio, bem apresentado.</p>
+          <h3>Meu negócio merece uma vitrine melhor</h3>
+          <p>Quero passar a confiança que já tenho.</p>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="card tilt reveal" style="--d:2" href="briefing/?tipo=sistema" data-tipo="sistema">
+        <a class="card tilt reveal" style="--d:2" href="briefing/?tipo=sistema" data-lab="rotina">
           <div class="thumb" aria-hidden="true" style="grid-template-columns:1fr 3fr"><i style="height:44px;grid-row:span 3"></i><i></i><i style="height:18px"></i><i></i></div>
-          <h3>Sistema sob medida</h3>
-          <p>Do jeito que você trabalha.</p>
+          <h3>Faço tudo na mão e se perde</h3>
+          <p>Agenda, pedidos e clientes soltos.</p>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="card tilt reveal" style="--d:3" href="briefing/?tipo=ajuda" data-tipo="ajuda">
+        <a class="card tilt reveal" style="--d:3" href="briefing/?tipo=ajuda" data-lab="duvida">
           <div class="thumb" aria-hidden="true"><i style="width:60%"></i><i style="width:45%;justify-self:end"></i><i style="width:70%"></i><i style="width:40%;justify-self:end"></i></div>
-          <h3>Ainda não sei</h3>
-          <p>Descobrimos juntos.</p>
+          <h3>Não sei o que preciso</h3>
+          <p>Sem problema. Compare lado a lado.</p>
           <span class="go" aria-hidden="true">→</span>
         </a>
       </div>
 
-      <div id="palco" class="stage" data-phase="idle" hidden tabindex="-1" role="region" aria-labelledby="palco-title">
-        <div class="info">
+      <div id="palco" class="stage" data-phase="idle" data-modo="exp" hidden tabindex="-1" role="region" aria-labelledby="palco-title">
+        <div class="head">
           <span class="eyebrow mono" id="palco-eyebrow"></span>
           <h3 id="palco-title" tabindex="-1"></h3>
           <p id="palco-desc"></p>
-          <ul id="palco-list"></ul>
-          <div class="actions">
-            <a class="btn solid magnet" id="palco-cta" href="briefing/"><span id="palco-cta-text">Começar o briefing</span> <span class="arr" aria-hidden="true">→</span></a>
-          </div>
-          <div class="row-links">
-            <button class="linkish" type="button" id="voltar">Escolher outro</button>
-            <button class="linkish" type="button" id="replay">Ver de novo</button>
-          </div>
-          <div class="phase-label mono" aria-hidden="true"><span class="dot"></span><span id="phase-text"></span></div>
         </div>
         <div class="browser" aria-hidden="true">
           <div class="bar"><b></b><b></b><b></b><span class="mono" id="palco-url"></span><em class="mono">exemplo</em></div>
           <div class="screen" id="screen"></div>
+        </div>
+        <div class="panel">
+          <p class="lab-ask mono" id="lab-ask"></p>
+          <div class="switches" id="switches" role="group" aria-labelledby="lab-ask"></div>
+          <p class="reading" id="reading" aria-hidden="true"><span class="num" id="read-num"></span><span class="cap" id="read-cap"></span></p>
+          <p class="sr-only" id="read-sr" aria-live="polite"></p>
+          <div class="rec-wrap" id="rec-wrap" inert><div class="rec" id="rec"><div class="rec-in">
+            <span class="eyebrow mono">Minha leitura</span>
+            <h4 id="rec-title"></h4>
+            <p id="rec-why"></p>
+            <p class="honest" id="rec-honest"></p>
+            <div class="actions">
+              <a class="btn solid magnet" id="palco-cta" href="briefing/"><span id="palco-cta-text">Conversar sobre isso</span> <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn" id="rec-wa" href="https://wa.me/5511937106782" target="_blank" rel="noopener">WhatsApp</a>
+              <button class="btn" type="button" id="rec-go" hidden>Experimentar esse caminho</button>
+            </div>
+          </div></div></div>
+          <div class="row-links">
+            <button class="linkish" type="button" id="voltar">Testar outro problema</button>
+            <button class="linkish" type="button" id="replay">Recomeçar</button>
+          </div>
+          <div class="phase-label mono" aria-hidden="true"><span class="dot"></span><span id="phase-text"></span></div>
         </div>
       </div>
       <p class="sr-only" id="aviso" aria-live="polite"></p>
@@ -261,7 +277,7 @@
       <div>
         <h2>Navegar</h2>
         <ul>
-          <li><a href="#escolha">Serviços</a></li>
+          <li><a href="#escolha">Experimente</a></li>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#processo">Como funciona</a></li>
           <li><a href="briefing/">Briefing</a></li>

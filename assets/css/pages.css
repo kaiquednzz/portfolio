@@ -33,3 +33,11 @@
 .sketch .bot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
 .sketch .bot i { height: 36px; }
 .sketch .tag { position: absolute; top: -12px; left: 16px; background: var(--paper); color: var(--pencil); padding: 0 8px; }
+
+/* Briefing: o que o visitante descobriu no laboratório da home */
+.contexto { margin: 0 0 28px; padding: 18px 20px; border: 1px solid var(--pencil); border-radius: var(--radius-l); background: var(--card); display: grid; gap: 8px; }
+.contexto h2 { color: var(--pencil); font-weight: 400; font-size: 0.75rem; letter-spacing: 0.02em; }
+.contexto > p:first-of-type { font: 700 1.2rem/1.3 var(--f-display); }
+.contexto ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.contexto ul:empty { display: none; }
+.contexto li { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line-strong); font-size: 0.9rem; }

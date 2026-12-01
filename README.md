@@ -8,7 +8,8 @@ Meu portfólio de desenvolvedor web: sites e sistemas sob medida, do rascunho ao
 
 ## O que tem aqui
 
-- **Escolha interativa.** Na home, você escolhe o tipo de projeto e um site de exemplo se monta na sua frente, do rascunho ao pronto.
+- **Laboratório.** Na home, você parte do problema (não do nome do serviço), mexe numa demonstração que reage a cada escolha e recebe uma leitura honesta do que precisa, inclusive quando o mais simples basta. Nada é enviado: as escolhas só viajam pela URL até o briefing, que já chega com o contexto.
+- **Navegação de vidro.** Uma lente elástica marca a seção atual e escorrega até o link em foco. A forma é um caminho SVG com mola por ponta; no Chromium ela também dobra o texto de trás (refração). Nos demais navegadores é vidro sem refração. Código em `assets/js/glass.js`, valores ajustáveis no objeto `CFG`.
 - **Cases para mexer.** Cada projeto tem uma página curta onde dá para arrastar, tocar e ver como ele funciona: [IEJB](https://kaiquedev.pages.dev/projetos/iejb/), [A Barbearia](https://kaiquedev.pages.dev/projetos/barbearia/) e [Zuno](https://kaiquedev.pages.dev/projetos/zuno/).
 - **Briefing.** Um formulário que já chega com o tipo de projeto marcado.
 
