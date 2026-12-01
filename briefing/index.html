@@ -25,7 +25,7 @@
     <div class="wrap glass">
       <a class="brand" href="../" aria-label="Kaique, página inicial">kaique<span>.</span></a>
       <nav class="site-nav" aria-label="Principal">
-        <a href="../#escolha">Serviços</a>
+        <a href="../#escolha">Experimente</a>
         <a href="../#projetos">Projetos</a>
         <a href="../#processo">Como funciona</a>
         <a href="../#perguntas">Dúvidas</a>
@@ -41,6 +41,14 @@
       <li>Sem termos técnicos</li>
       <li>Resposta em até 1 dia útil</li>
     </ul>
+
+    <!-- Só aparece se o visitante veio do laboratório da home: o briefing.js lê ?lab= e ?sw= e escreve aqui o que ele já descobriu. -->
+    <aside class="contexto" id="contexto" hidden aria-labelledby="ctx-t">
+      <h2 id="ctx-t" class="mono">Seu ponto de partida</h2>
+      <p id="ctx-caso"></p>
+      <ul id="ctx-lista"></ul>
+      <p class="soft">Já anotei isso. Não precisa explicar de novo.</p>
+    </aside>
 
     <!-- data-tally-src (e não src): o briefing.js repassa o ?tipo= e o script do Tally liga a altura dinâmica. -->
     <iframe id="tally" class="tally" data-tally-src="https://tally.so/embed/5XxJ2P?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"

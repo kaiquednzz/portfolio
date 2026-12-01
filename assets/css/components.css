@@ -19,6 +19,12 @@
     0 10px 30px rgba(18, 21, 26, 0.08),
     0 1px 2px rgba(18, 21, 26, 0.06);
 }
+/* Quem pede menos transparência (ou mais contraste) recebe vidro sólido e borda firme:
+   o texto continua legível e a lente de vidro da navegação deixa de refratar. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--line-strong); }
+  .gl-body { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(47, 76, 240, 0.12); }
+}
 /* Navegador sem backdrop-filter: vidro vira um cartão quase opaco, legível igual. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: rgba(255, 255, 255, 0.94); }
@@ -47,10 +53,30 @@
 @media (max-width: 760px) { .site-header .wrap { padding-left: 18px; } }
 .brand { font: 800 1.1rem/1 var(--f-display); text-decoration: none; letter-spacing: -0.01em; display: inline-flex; align-items: center; min-height: 44px; }
 .brand span { color: var(--pencil); }
-.site-nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+.site-nav { position: relative; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); touch-action: pan-y; }
 .site-nav a:not(.btn) { color: var(--soft); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding-block: 12px; transition: color var(--t-micro) var(--ease); }
-.site-nav a:not(.btn):hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+.site-nav a:not(.btn):hover, .site-nav a[aria-current="page"], .site-nav a.gl-on { color: var(--ink); }
 @media (max-width: 760px) { .site-nav a:not(.btn) { display: none; } }
+
+/* ---------- Lente de vidro da navegação (assets/js/glass.js) ----------
+   A forma, a borda e a sombra são desenhadas em SVG pelo JS, a cada quadro, a partir
+   da física da mola. Aqui mora só o material: um corpo translúcido com brilho que
+   segue o mouse (--hx) e que fica mais vivo quanto mais a lente estica (--s).
+   Sem JavaScript a lente nem existe: os links continuam iguais. */
+.gl { position: absolute; z-index: 2; pointer-events: none; --s: 0; --p: 0; --hx: 50%; contain: layout style; }
+.gl-body, .gl-svg { position: absolute; top: 0; left: 0; opacity: 0; }
+.gl-svg { width: 100%; height: 100%; overflow: visible; }
+.gl-body {
+  height: 100%;
+  background:
+    radial-gradient(70px 34px at var(--hx) 22%, rgba(255, 255, 255, calc(0.55 + var(--s) * 0.4)), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.06) 55%, rgba(47, 76, 240, 0.09));
+  -webkit-backdrop-filter: blur(1px) saturate(1.6) brightness(1.03);
+  backdrop-filter: blur(1px) saturate(1.6) brightness(1.03);
+}
+/* Chromium: o aro da lente empurra o texto de trás para o centro (refração real do que está atrás). */
+.gl.gl-refrata .gl-body { -webkit-backdrop-filter: url(#gl-refrata) blur(0.6px) saturate(1.6) brightness(1.03); backdrop-filter: url(#gl-refrata) blur(0.6px) saturate(1.6) brightness(1.03); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .gl-body { background: rgba(255, 255, 255, 0.5); } }
 
 /* Âncoras não ficam escondidas atrás do cabeçalho fixo. */
 [id] { scroll-margin-top: 100px; }
@@ -63,14 +89,16 @@
   border: 1px solid var(--ink); background: transparent; color: var(--ink);
   transition: transform var(--t-micro) var(--ease), background var(--t-micro) var(--ease), color var(--t-micro) var(--ease), border-color var(--t-micro) var(--ease);
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
+/* O "levanta" do hover só existe onde há mouse: no toque ele ficaria preso depois do dedo sair. */
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-2px); } }
+.btn:active { transform: translateY(0) scale(0.975); transition-duration: 90ms; }
 .btn.solid { background: var(--pencil); border-color: var(--pencil); color: var(--on-pencil); }
 .btn.ink { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn:focus-visible { border-radius: 999px; }
 .btn.small { min-height: 40px; padding: 0 16px; font-size: 0.88rem; }
 .btn:disabled { opacity: 0.5; cursor: default; transform: none; }
 .btn .arr { transition: transform var(--t-micro) var(--ease); }
-.btn:hover .arr { transform: translateX(4px); }
+@media (hover: hover) and (pointer: fine) { .btn:hover .arr { transform: translateX(4px); } }
 
 .linkish {
   all: unset; cursor: pointer; color: var(--soft); font-size: 0.92rem;

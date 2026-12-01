@@ -7,6 +7,15 @@
 // começar escondido para depois aparecer (ver .js .reveal em motion.css).
 document.documentElement.classList.add("js");
 
+// A lente de vidro da navegação mora em glass.js, ao lado deste arquivo. Carregada
+// daqui para as sete páginas pegarem sem cada HTML precisar de mais uma tag.
+if (document.currentScript) {
+  const g = document.createElement("script");
+  g.src = document.currentScript.src.replace(/main\.js(\?.*)?$/, "glass.js");
+  g.defer = true;
+  document.head.append(g);
+}
+
 (() => {
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -31,6 +40,10 @@ document.documentElement.classList.add("js");
   // Peças flutuando na abertura: parallax leve com o mouse e pausa fora da tela.
   const zona = document.getElementById("float-zone");
   if (zona && !reduz) {
+    // Movimento automático que passa de 5 s ao lado de conteúdo precisa de controle (WCAG 2.2.2).
+    // Em vez de um botão extra, as peças flutuam por 5 s e param; o parallax do mouse continua,
+    // porque esse é movimento pedido pelo próprio visitante.
+    setTimeout(() => zona.classList.add("is-still"), 5000);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => zona.classList.toggle("is-paused", !e.isIntersecting)).observe(zona);
     }
