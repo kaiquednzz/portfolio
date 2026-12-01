@@ -312,6 +312,7 @@
     $("palco-title").textContent = def.titulo;
     $("palco-desc").textContent = def.desc;
     $("lab-ask").textContent = def.pergunta;
+    clearTimeout(rolagem); readNum.dataset.alvo = ""; // cancela uma rolagem de número ainda em curso
     mostraRec(false); $("rec-title").textContent = ""; readNum.textContent = "";
     palco.classList.remove("mexeu");
     sws.replaceChildren();

@@ -64,6 +64,9 @@
   /* Mola: passa um pouco do ponto e assenta (cerca de 5 por cento). Usada em chaves, botoes e
      tudo que responde ao toque. Navegador sem linear() usa a curva de Bezier. */
   --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  /* Saída acelera para liberar o espaço; é sempre mais curta que a entrada. */
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --t-fast: 180ms;
 }
 @supports (transition-timing-function: linear(0, 1)) {
   :root { --spring: linear(0, 0.125, 0.375, 0.629, 0.827, 0.956, 1.026, 1.052, 1.052, 1.041, 1.027, 1.014, 1.005, 1, 0.998, 0.997, 0.997, 0.998, 0.999, 0.999, 1, 1, 1); }

@@ -22,6 +22,7 @@
 .stage .head { grid-area: head; }
 .stage .browser { grid-area: demo; position: sticky; top: 92px; z-index: 2; }
 .stage .panel { grid-area: panel; display: grid; gap: 14px; align-content: start; }
+.stage .panel > .rec-wrap { margin-block: -7px; }
 .stage .head h3 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1; margin: 10px 0 12px; }
 .stage .head h3:focus { outline: none; }
 .stage .head p { color: var(--soft); }
@@ -32,6 +33,7 @@
 
 .lab-ask { color: var(--pencil); }
 .stage[data-modo="exp"] .phase-label { display: none; }
+.stage { --t-demo: 420ms; } /* revelação das demonstrações: expressiva, abaixo de 600 ms */
 
 /* ---------- Chaves: ligam e desligam um pedaço da demonstração ---------- */
 .switches { display: grid; gap: 8px; }
@@ -51,7 +53,7 @@
 .sw-t b { font: 700 1rem/1.2 var(--f-body); }
 .sw-t small { color: var(--soft); font-size: 0.88rem; line-height: 1.3; }
 .sw .knob { position: relative; flex: none; width: 40px; height: 24px; border-radius: 999px; background: var(--line-strong); transition: background var(--t-micro) var(--ease); }
-.sw .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 380ms var(--spring); }
+.sw .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 260ms var(--spring); }
 .sw[aria-pressed="true"] { border-color: var(--pencil); background: var(--card); }
 .sw[aria-pressed="true"] .knob { background: var(--pencil); }
 .sw[aria-pressed="true"] .knob::after { transform: translateX(16px); }
@@ -63,7 +65,7 @@
 /* Um anel pulsa na primeira chave até o visitante mexer: diz "toque aqui" sem texto. */
 .stage:not(.mexeu) .sw:first-child .knob::before {
   content: ""; position: absolute; inset: -5px; border: 2px solid var(--pencil); border-radius: 999px;
-  animation: anel 1.8s var(--ease) infinite;
+  animation: anel 1.8s var(--ease) 2;
 }
 @media (prefers-reduced-motion: reduce) { .stage:not(.mexeu) .sw:first-child .knob::before { display: none; } }
 @keyframes anel { from { transform: scale(0.85); opacity: 0.9; } to { transform: scale(1.18); opacity: 0; } }
@@ -75,11 +77,14 @@
 .reading .cap { font-size: 0.95rem; line-height: 1.35; }
 .reading .num.troca { animation: fadeUp 360ms var(--ease) both; }
 
-.rec-wrap { display: grid; grid-template-rows: 0fr; margin-top: -14px; transition: grid-template-rows var(--t-move) var(--ease), margin-top var(--t-move) var(--ease); }
-.rec-wrap.on { grid-template-rows: 1fr; margin-top: 0; }
-.rec { min-height: 0; overflow: hidden; overflow: clip; overflow-clip-margin: 6px; opacity: 0; translate: 0 10px; transition: opacity var(--t-move) var(--ease), translate var(--t-move) var(--spring); }
-.rec-wrap.on .rec { opacity: 1; translate: 0 0; }
-.rec-in { display: grid; gap: 10px; padding: 20px; border: 1px solid var(--pencil); border-radius: var(--radius-l); background: var(--card); }
+.rec-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms var(--ease-exit); }
+.rec-wrap.on { grid-template-rows: 1fr; transition: grid-template-rows 360ms var(--ease); }
+.rec { min-height: 0; overflow: hidden; overflow: clip; overflow-clip-margin: 8px; opacity: 0; translate: 0 8px; transition: opacity 160ms var(--ease-exit), translate 220ms var(--ease-exit); }
+.rec-wrap.on .rec { opacity: 1; translate: 0 0; transition: opacity 300ms var(--ease), translate 360ms var(--spring); }
+/* O respiro de cima fica DENTRO da região que recolhe, então nenhuma margem precisa animar. */
+.rec-in { display: grid; gap: 10px; margin-block: 21px 7px; padding: 20px; border: 1px solid var(--pencil); border-radius: var(--radius-l); background: var(--card); }
+/* Safari sem overflow-clip-margin cortaria o anel de foco: reserva a folga com padding. */
+@supports not (overflow-clip-margin: 1px) { .rec { padding: 8px; margin: -8px; } }
 .rec .eyebrow { margin: 0; }
 .rec h4 { font: 700 clamp(1.4rem, 2.4vw, 1.8rem)/1.05 var(--f-display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
 .rec p { color: var(--soft); }
@@ -88,35 +93,35 @@
 
 /* ---------- Mini sites vivos (exemplos de negócios imaginários) ---------- */
 .screen.x-clientes, .screen.x-imagem, .screen.x-rotina { display: block; position: relative; overflow: hidden; padding: 0; }
-.x-in { position: absolute; inset: 0; padding: 3cqw; display: flex; flex-direction: column; gap: 1.6cqw; font-size: clamp(7px, 1.9cqi, 11px); line-height: 1.25; }
+.x-in { contain: layout paint style; position: absolute; inset: 0; padding: 3cqw; display: flex; flex-direction: column; gap: 1.6cqw; font-size: clamp(7px, 1.9cqi, 11px); line-height: 1.25; }
 .x-in .t-s { opacity: 0.75; }
 
 /* 1. Clientes: página comum -> página que leva à ação */
 .x-clientes { background: #f6efe6; color: #3a2a1d; }
 .x-clientes .pill { background: #c96f45; color: #fff; }
 .lx-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4cqw 2cqw; background: #fffaf3; border-radius: 10px; }
-.lx-links { display: flex; gap: 1.6em; opacity: 0.75; transition: opacity var(--t-move) var(--ease); }
-.lx-hero { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.7em; padding: 2cqw; background: #fffaf3; border-radius: 10px; transition: flex-grow var(--t-move) var(--ease); }
-.lx-more { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; transition: flex-grow var(--t-move) var(--ease), opacity var(--t-move) var(--ease); }
+.lx-links { display: flex; gap: 1.6em; opacity: 0.75; transition: opacity var(--t-demo) var(--ease); }
+.lx-hero { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.7em; padding: 2cqw; background: #fffaf3; border-radius: 10px; transition: flex-grow var(--t-demo) var(--ease); }
+.lx-more { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; transition: flex-grow var(--t-demo) var(--ease), opacity var(--t-demo) var(--ease); }
 .lx-more i { background: rgba(58, 42, 29, 0.12); border-radius: 6px; }
 /* Dois textos empilhados na mesma célula: um some, o outro aparece. */
 .sw2 { display: grid; }
-.sw2 > * { grid-area: 1 / 1; transition: opacity var(--t-move) var(--ease); }
+.sw2 > * { grid-area: 1 / 1; transition: opacity var(--t-demo) var(--ease); }
 .sw2 .d { opacity: 0; }
-.lx-hero .pill { transition: scale var(--t-move) var(--ease); transform-origin: left center; }
+.lx-hero .pill { transition: scale var(--t-demo) var(--ease); transform-origin: left center; }
 .x-clientes.on-foco .lx-links { opacity: 0; }
 .x-clientes.on-foco .lx-more { flex-grow: 0; opacity: 0; }
 .x-clientes.on-foco .lx-hero { flex-grow: 3; }
 .x-clientes.on-foco .sw2 .a { opacity: 0; }
 .x-clientes.on-foco .sw2 .d { opacity: 1; }
 .x-clientes.on-foco .lx-hero .pill { scale: 1.2; }
-.lx-proofw { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-move) var(--ease); }
-.lx-proof { overflow: hidden; min-height: 0; display: flex; align-items: center; gap: 1em; padding: 0 2cqw; background: #3a2a1d; color: #fffaf3; border-radius: 10px; opacity: 0; transition: opacity var(--t-move) var(--ease), padding var(--t-move) var(--ease); }
+.lx-proofw { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-demo) var(--ease); }
+.lx-proof { overflow: hidden; min-height: 0; display: flex; align-items: center; gap: 1em; padding: 0 2cqw; background: #3a2a1d; color: #fffaf3; border-radius: 10px; opacity: 0; transition: opacity var(--t-demo) var(--ease), padding var(--t-demo) var(--ease); }
 .lx-proof b { color: #f3b37c; letter-spacing: 0.1em; }
 .lx-proof small { margin-left: auto; opacity: 0.7; white-space: nowrap; }
 .x-clientes.on-prova .lx-proofw { grid-template-rows: 1fr; }
 .x-clientes.on-prova .lx-proof { opacity: 1; padding: 1.5cqw 2cqw; }
-.lx-wa { position: absolute; right: 3cqw; bottom: 3cqw; padding: 0.8em 1.3em; border-radius: 999px; background: #11804a; color: #fff; font-weight: 800; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); translate: 0 240%; opacity: 0; transition: translate var(--t-move) var(--ease), opacity var(--t-move) var(--ease); }
+.lx-wa { position: absolute; right: 3cqw; bottom: 3cqw; padding: 0.8em 1.3em; border-radius: 999px; background: #11804a; color: #fff; font-weight: 800; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); translate: 0 240%; opacity: 0; transition: translate var(--t-demo) var(--ease), opacity var(--t-demo) var(--ease); }
 .x-clientes.on-zap .lx-wa { translate: 0 0; opacity: 1; }
 
 /* 2. Vitrine: um perfil mudo -> as respostas aparecem */
@@ -127,9 +132,9 @@
 .ix-top .logo { width: 7cqw; height: 7cqw; border-radius: 50%; background: #1f6f6a; color: #fff; display: grid; place-items: center; font: 800 1em var(--f-display); font-style: normal; }
 .ix-slot { flex: 1; min-height: 0; display: grid; }
 .ix-slot > * { grid-area: 1 / 1; border-radius: 8px; }
-.ix-slot .ph { display: flex; align-items: center; gap: 0.6em; padding: 0 2cqw; border: 1px dashed #7d9a97; color: #3f5f5f; font-weight: 700; transition: opacity var(--t-move) var(--ease); }
+.ix-slot .ph { display: flex; align-items: center; gap: 0.6em; padding: 0 2cqw; border: 1px dashed #7d9a97; color: #3f5f5f; font-weight: 700; transition: opacity var(--t-demo) var(--ease); }
 .ix-slot .ph em { font-style: normal; font-weight: 400; opacity: 0.85; }
-.ix-slot .real { display: flex; align-items: center; gap: 2cqw; padding: 0 2cqw; background: #fff; opacity: 0; translate: 0 10px; transition: opacity var(--t-move) var(--ease), translate var(--t-move) var(--ease); }
+.ix-slot .real { display: flex; align-items: center; gap: 2cqw; padding: 0 2cqw; background: #fff; opacity: 0; translate: 0 10px; transition: opacity var(--t-demo) var(--ease), translate var(--t-demo) var(--ease); }
 .ix-slot .map + span { display: grid; }
 .ix-slot.on .ph { opacity: 0; }
 .ix-slot.on .real { opacity: 1; translate: 0 0; }
@@ -139,13 +144,13 @@
 .ix-slot .tiles b { flex: 1; min-width: 0; padding: 0.8em 0.6em; background: #eef3f2; border-radius: 6px; font-size: 0.9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 3. Rotina: recados soltos -> agenda. Cada nota tem duas posições (--x1/--y1 e --x2/--y2, em cqw). */
-.x-rotina { background: #e9e1d1; color: #2b2418; transition: background var(--t-move) var(--ease), color var(--t-move) var(--ease); }
+.x-rotina { background: #e9e1d1; color: #2b2418; transition: background var(--t-demo) var(--ease), color var(--t-demo) var(--ease); }
 .x-rotina.on-junta { background: #141821; color: #e7ebf3; }
 .rx-note {
   position: absolute; left: 0; top: 0; width: 46cqw; height: 10.5cqw; display: grid; padding: 0 2cqw; border-radius: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   translate: calc(var(--x1) * 1cqw) calc(var(--y1) * 1cqw); rotate: calc(var(--r1) * 1deg);
-  transition: translate 800ms var(--ease), rotate 800ms var(--ease), background var(--t-move) var(--ease), color var(--t-move) var(--ease);
-  transition-delay: calc(var(--k) * 70ms);
+  transition: translate var(--t-demo) var(--ease), rotate var(--t-demo) var(--ease), background var(--t-demo) var(--ease), color var(--t-demo) var(--ease);
+  transition-delay: calc(var(--k) * 45ms);
 }
 .rx-note[data-s="wa"] { background: #d9f3dc; color: #17361c; }
 .rx-note[data-s="ca"] { background: #fff3b0; color: #4a3d00; }
@@ -163,6 +168,6 @@
 .x-rotina.on-junta .rx-note .raw { opacity: 0; }
 .x-rotina.on-junta .rx-note .row { opacity: 1; }
 .x-rotina.on-lembrete .row .chk, .x-rotina.on-equipe .row .who { opacity: 1; }
-.rx-sum { position: absolute; right: 4cqw; top: 6cqw; width: 36cqw; display: grid; gap: 0.5em; padding: 2cqw; border-radius: 8px; background: #1d2330; opacity: 0; translate: 20px 0; transition: opacity var(--t-move) var(--ease) 500ms, translate var(--t-move) var(--ease) 500ms; }
+.rx-sum { position: absolute; right: 4cqw; top: 6cqw; width: 36cqw; display: grid; gap: 0.5em; padding: 2cqw; border-radius: 8px; background: #1d2330; opacity: 0; translate: 20px 0; transition: opacity var(--t-demo) var(--ease) 320ms, translate var(--t-demo) var(--ease) 320ms; }
 .rx-sum .warn { color: #ff8a80; font-weight: 700; }
 .x-rotina.on-junta .rx-sum { opacity: 1; translate: 0 0; }

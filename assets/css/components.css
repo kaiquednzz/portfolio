@@ -63,8 +63,8 @@
    da física da mola. Aqui mora só o material: um corpo translúcido com brilho que
    segue o mouse (--hx) e que fica mais vivo quanto mais a lente estica (--s).
    Sem JavaScript a lente nem existe: os links continuam iguais. */
-.gl { position: absolute; z-index: 2; pointer-events: none; opacity: 0; --s: 0; --p: 0; --hx: 50%; }
-.gl-body, .gl-svg { position: absolute; top: 0; left: 0; }
+.gl { position: absolute; z-index: 2; pointer-events: none; --s: 0; --p: 0; --hx: 50%; contain: layout style; }
+.gl-body, .gl-svg { position: absolute; top: 0; left: 0; opacity: 0; }
 .gl-svg { width: 100%; height: 100%; overflow: visible; }
 .gl-body {
   height: 100%;

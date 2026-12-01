@@ -18,10 +18,10 @@ html { scroll-behavior: smooth; }
    Funciona no Chrome, Edge e Safari recentes; nos outros, a troca é normal. */
 @view-transition { navigation: auto; types: pagina; }
 html:active-view-transition-type(pagina)::view-transition-old(root) { animation: sai 260ms var(--ease) both; }
-html:active-view-transition-type(pagina)::view-transition-new(root) { animation: entra 520ms var(--ease) 60ms both; }
+html:active-view-transition-type(pagina)::view-transition-new(root) { animation: entra 380ms var(--ease) 40ms both; }
 html:active-view-transition-type(pagina)::view-transition-group(*) { animation-duration: 650ms; animation-timing-function: var(--ease); }
 @keyframes sai   { to   { opacity: 0; transform: translateY(-14px) scale(0.985); } }
-@keyframes entra { from { opacity: 0; transform: translateY(22px); } }
+@keyframes entra { from { opacity: 0; transform: translateY(16px); } }
 
 /* ---------- Flutuar ----------
    Movimento lento e contínuo, só transform. Fica em pausa enquanto a
@@ -30,9 +30,9 @@ html:active-view-transition-type(pagina)::view-transition-group(*) { animation-d
   0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
   50%      { transform: translate3d(0, -14px, 0) rotate(calc(var(--rot, 0deg) * -1)); }
 }
-.piece { animation: flutua var(--dur, 8s) ease-in-out var(--delay, 0s) infinite; will-change: transform; }
+.piece { animation: flutua var(--dur, 8s) ease-in-out var(--delay, 0s) infinite; }
 .p-browser { --rot: -2deg; } .p-chip { --rot: 3deg; } .p-swatch { --rot: -4deg; } .p-cursor { --rot: 6deg; }
-.float-zone.is-paused .piece { animation-play-state: paused; }
+.float-zone.is-paused .piece, .float-zone.is-still .piece, .float-zone.is-still .orb { animation-play-state: paused; }
 .float-zone .orb { animation: respira 12s ease-in-out infinite; }
 @keyframes respira { 50% { transform: scale(1.12) translate(4%, -3%); } }
 
@@ -118,17 +118,18 @@ html:active-view-transition-type(pagina)::view-transition-group(*) { animation-d
 .js .invite.is-in h2 svg path { stroke-dashoffset: 0; }
 
 /* ---------- Quem pede menos movimento ----------
-   Tudo vira um corte rápido. Nenhuma informação se perde. */
+   Sai o que é espacial (deslocamento, zoom, rotação, loops). Fica o que é
+   conforto: mudanças de opacidade e de cor, em 150 ms lineares. Assim nada vira
+   um corte seco e nenhuma informação se perde. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important; transition-delay: 0ms !important;
+    transition-property: opacity, color, background-color, border-color, text-decoration-color, fill, stroke !important;
+    transition-duration: 150ms !important; transition-delay: 0ms !important; transition-timing-function: linear !important;
+    animation-delay: 0ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important;
   }
   html { scroll-behavior: auto !important; }
   .piece, .float-zone .orb, .project .shot img { animation: none !important; }
   .js .split .w > span { translate: none; }
-}
-@media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
 

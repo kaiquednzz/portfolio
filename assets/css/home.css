@@ -56,7 +56,9 @@
   transition: background var(--t-micro) var(--ease), color var(--t-micro) var(--ease), border-color var(--t-micro) var(--ease), transform var(--t-micro) var(--ease);
 }
 .card .go { position: absolute; top: 14px; right: 14px; background: var(--card); }
-a:hover > .go, a:hover .body > .go, a:focus-visible .go { background: var(--pencil); border-color: var(--pencil); color: var(--on-pencil); transform: rotate(-45deg); }
+a:hover > .go, a:hover .body > .go, a:focus-visible .go { background: var(--pencil); border-color: var(--pencil); color: var(--on-pencil); }
+a:focus-visible .go { transform: rotate(-45deg); }
+@media (hover: hover) and (pointer: fine) { a:hover > .go, a:hover .body > .go { transform: rotate(-45deg); } }
 @media (max-width: 460px) { .card { min-height: 0; } .card .thumb { min-height: 64px; flex: none; } }
 
 /* O palco: o card escolhido se abre e o site se monta lá dentro. */
@@ -158,7 +160,7 @@ a:hover > .go, a:hover .body > .go, a:focus-visible .go { background: var(--penc
 .project:hover { border-color: var(--ink); }
 .project .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--client, var(--paper-2)); }
 .project .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--t-slow) var(--ease); }
-.project:hover .shot img { transform: scale(1.035); }
+@media (hover: hover) and (pointer: fine) { .project:hover .shot img { transform: scale(1.035); } }
 .project .body { position: relative; display: grid; gap: 6px; padding: clamp(18px, 2.4vw, 26px); padding-right: 72px; }
 .project .kind { color: var(--soft); }
 .project h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
@@ -298,7 +300,9 @@ a:hover > .go, a:hover .body > .go, a:focus-visible .go { background: var(--penc
 .tool svg { fill: currentColor; }
 /* Um respiro maior separa os grupos: tela, sistema, no ar, IA. */
 .tool[data-grupo] { margin-left: 10px; }
-.tool:hover, .tool[aria-pressed="true"] { color: var(--c); border-color: var(--c); transform: translateY(-3px); box-shadow: 0 8px 20px -8px var(--c); }
+.tool:hover, .tool[aria-pressed="true"] { color: var(--c); border-color: var(--c); box-shadow: 0 8px 20px -8px var(--c); }
+.tool[aria-pressed="true"] { transform: translateY(-3px); }
+@media (hover: hover) and (pointer: fine) { .tool:hover { transform: translateY(-3px); } }
 .stack-frase { margin-top: 16px; min-height: 3em; max-width: 44ch; color: var(--soft); }
 .stack-frase strong { color: var(--ink); margin-right: 4px; }
 @media (max-width: 460px) { .tool[data-grupo] { margin-left: 0; } }
