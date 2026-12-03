@@ -90,7 +90,7 @@
         </div>`,
       leitura(on) {
         const n = 4 - (on.has("foco") ? 2 : 0) - (on.has("zap") ? 1 : 0);
-        return [String(n), (n === 1 ? "toque" : "toques") + " até te chamar" + (on.has("prova") ? ", já com prova de quem gostou" : "")];
+        return [String(n), (n === 1 ? "toque" : "toques") + " na simulação até te chamar" + (on.has("prova") ? ", já com prova de quem gostou" : "")];
       },
       pronto: (on) => on.size > 0,
       rec(on) {
@@ -229,7 +229,7 @@
   // ---- Estado -> tela ----
   function href(tipo) {
     let h = "briefing/?tipo=" + tipo;
-    if (labAtual !== "duvida" && on.size) h += "&lab=" + labAtual + "&sw=" + [...on].join(".");
+    if (labAtual !== "duvida") h += "&lab=" + labAtual + "&sw=" + [...on].join(".");
     return h;
   }
 
@@ -305,8 +305,12 @@
     atualizaRec(def.pronto(on) ? def.rec(on) : null);
   }
 
+  // Guarda a exploração apenas enquanto esta página está aberta.
+  const tentativas = new Map();
   function mostra(lab) {
-    labAtual = lab; def = LAB[lab]; on = new Set(); pick = null;
+    const anterior = tentativas.get(lab);
+    labAtual = lab; def = LAB[lab];
+    on = new Set(anterior?.opcoes); pick = anterior?.tipo || null;
     palco.dataset.modo = def.modo === "cmp" ? "cmp" : "exp";
     $("palco-eyebrow").textContent = def.eyebrow;
     $("palco-title").textContent = def.titulo;
@@ -314,7 +318,7 @@
     $("lab-ask").textContent = def.pergunta;
     clearTimeout(rolagem); readNum.dataset.alvo = ""; // cancela uma rolagem de número ainda em curso
     mostraRec(false); $("rec-title").textContent = ""; readNum.textContent = "";
-    palco.classList.remove("mexeu");
+    palco.classList.toggle("mexeu", Boolean(anterior));
     sws.replaceChildren();
     if (def.modo === "cmp") {
       ["landing", "institucional", "sistema"].forEach((t) => {
@@ -323,7 +327,7 @@
         b.lastChild.append(el("b", "", COMP[t].nome));
         sws.append(b);
       });
-      mostraComp("landing"); // já mostra algo enquanto ele decide, sem marcar nenhuma
+      mostraComp(pick || "landing");
     } else {
       def.opcoes.forEach((o) => {
         const b = el("button", "sw"); b.type = "button"; b.dataset.id = o.id; b.setAttribute("aria-pressed", "false");
@@ -383,8 +387,9 @@
   function marcaVisto() {
     if (!cardAtual || vistos.has(labAtual)) return;
     vistos.add(labAtual);
-    cardAtual.classList.add("visto");
-    cardAtual.querySelector("h3").append(el("span", "sr-only", " (já testado)"));
+    const visitado = cards.querySelector('[data-lab="' + labAtual + '"]');
+    visitado.classList.add("visto");
+    visitado.querySelector("h3").append(el("span", "sr-only", " (já testado)"));
   }
 
   sws.addEventListener("click", (e) => {
@@ -399,6 +404,7 @@
       const id = b.dataset.id;
       on.has(id) ? on.delete(id) : on.add(id);
     }
+    tentativas.set(labAtual, { opcoes: [...on], tipo: pick });
     render();
   });
 
@@ -416,6 +422,11 @@
     abre(card);
   });
   $("voltar").addEventListener("click", fecha);
-  $("replay").addEventListener("click", () => { mostra(labAtual); aviso.textContent = "Recomeçado."; });
+  $("replay").addEventListener("click", () => {
+    tentativas.delete(labAtual);
+    mostra(labAtual);
+    sws.querySelector("button")?.focus();
+    aviso.textContent = "Recomeçado.";
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !palco.hidden) fecha(); });
 })();

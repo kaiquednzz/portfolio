@@ -16,7 +16,7 @@
   clip-path: inset(0 calc(100% - var(--x)) 0 0); background: #fafbfc; color: #8a94a3; font-family: var(--f-mono); font-size: clamp(7px, 1.05vw, 12px);
   background-image: linear-gradient(#e7eaee 1px, transparent 1px), linear-gradient(90deg, #e7eaee 1px, transparent 1px); background-size: 4% 7.3%;
 }
-.wf { position: absolute; border: 1.5px dashed #9aa3b0; border-radius: 4px; display: grid; place-items: center; color: #6b7686; }
+.wf { position: absolute; border: 1.5px dashed #9aa3b0; border-radius: 4px; display: grid; place-items: center; color: var(--soft); }
 .wf.solid { border-style: solid; background: #e9ecf0; }
 .wf.line { border: 0; background: #cfd5dd; border-radius: 3px; }
 .wf.x { background:

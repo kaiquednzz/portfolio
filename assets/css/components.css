@@ -56,7 +56,28 @@
 .site-nav { position: relative; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); touch-action: pan-y; }
 .site-nav a:not(.btn) { color: var(--soft); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding-block: 12px; transition: color var(--t-micro) var(--ease); }
 .site-nav a:not(.btn):hover, .site-nav a[aria-current="page"], .site-nav a.gl-on { color: var(--ink); }
-@media (max-width: 760px) { .site-nav a:not(.btn) { display: none; } }
+.mobile-menu { display: none; }
+@media (max-width: 760px) {
+  .site-nav { display: none; }
+  .site-header .wrap { overflow: visible; }
+  .mobile-menu { display: block; }
+  .mobile-menu summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px 16px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu summary::before { content: ""; width: 14px; height: 7px; border-block: 1.5px solid currentColor; }
+  .mobile-menu[open] summary { background: var(--ink); color: var(--card); }
+  .mobile-links {
+    position: absolute; top: calc(100% + 10px); right: 0;
+    display: grid; min-width: 12rem; padding: 8px;
+    max-height: 70vh; overflow: auto; background: var(--card);
+    border: 1px solid var(--line-strong); border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgb(18 21 26 / 12%);
+  }
+  .mobile-links a { padding: 12px; min-height: 44px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .mobile-menu[open] .mobile-links { animation: menu-enter var(--t-micro) var(--ease); }
+  @keyframes menu-enter { from { opacity: 0; translate: 0 -4px; } }
+}
 
 /* ---------- Lente de vidro da navegação (assets/js/glass.js) ----------
    A forma, a borda e a sombra são desenhadas em SVG pelo JS, a cada quadro, a partir

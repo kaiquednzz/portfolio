@@ -23,27 +23,10 @@ html:active-view-transition-type(pagina)::view-transition-group(*) { animation-d
 @keyframes sai   { to   { opacity: 0; transform: translateY(-14px) scale(0.985); } }
 @keyframes entra { from { opacity: 0; transform: translateY(16px); } }
 
-/* ---------- Flutuar ----------
-   Movimento lento e contínuo, só transform. Fica em pausa enquanto a
-   abertura está fora da tela (classe .is-paused, via main.js). */
-@keyframes flutua {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
-  50%      { transform: translate3d(0, -14px, 0) rotate(calc(var(--rot, 0deg) * -1)); }
-}
-.piece { animation: flutua var(--dur, 8s) ease-in-out var(--delay, 0s) infinite; }
-.p-browser { --rot: -2deg; } .p-chip { --rot: 3deg; } .p-swatch { --rot: -4deg; } .p-cursor { --rot: 6deg; }
-.float-zone.is-paused .piece, .float-zone.is-still .piece, .float-zone.is-still .orb { animation-play-state: paused; }
-.float-zone .orb { animation: respira 12s ease-in-out infinite; }
-@keyframes respira { 50% { transform: scale(1.12) translate(4%, -3%); } }
-
-/* ---------- Abertura: a página "se desenha" ---------- */
 @keyframes draw  { from { transform: scaleX(0); } }
 @keyframes rise  { from { transform: translateY(105%); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
 
-.hero h1 .line > span { animation: rise var(--t-slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
-.hero .lead, .hero .actions { animation: fadeUp var(--t-move) var(--ease) both; animation-delay: 650ms; }
-.hero .actions { animation-delay: 750ms; }
 
 /* ---------- Revelar ao rolar ---------- */
 .js .reveal {
@@ -128,7 +111,7 @@ html:active-view-transition-type(pagina)::view-transition-group(*) { animation-d
     animation-delay: 0ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important;
   }
   html { scroll-behavior: auto !important; }
-  .piece, .float-zone .orb, .project .shot img { animation: none !important; }
+  .project .shot img { animation: none !important; }
   .js .split .w > span { translate: none; }
   @view-transition { navigation: none; }
 }

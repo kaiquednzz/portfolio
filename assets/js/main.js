@@ -7,6 +7,84 @@
 // começar escondido para depois aparecer (ver .js .reveal em motion.css).
 document.documentElement.classList.add("js");
 
+const bench = document.querySelector(".workbench");
+if (bench) {
+  const button = bench.querySelector(".work-zoom");
+  const help = bench.querySelector(".zoom-help");
+  const lens = document.createElement("div");
+  lens.className = "work-lens";
+  lens.setAttribute("aria-hidden", "true");
+  button.hidden = false;
+  let x = 50, y = 50;
+
+  function position(left, top) {
+    x = Math.max(0, Math.min(100, left));
+    y = Math.max(0, Math.min(100, top));
+    lens.style.setProperty("--x", x + "%");
+    lens.style.setProperty("--y", y + "%");
+  }
+  function closeLens() {
+    lens.remove();
+    button.setAttribute("aria-pressed", "false");
+    help.hidden = true;
+  }
+  bench.addEventListener("change", closeLens);
+  button.addEventListener("click", () => {
+    if (lens.isConnected) return closeLens();
+    const key = bench.querySelector("input:checked").id.slice("preview-".length);
+    const frame = bench.querySelector("." + key + " .work-image");
+    const copy = frame.querySelector("img").cloneNode();
+    copy.removeAttribute("srcset");
+    copy.alt = "";
+    lens.replaceChildren(copy);
+    frame.append(lens);
+    position(50, 50);
+    help.hidden = false;
+    button.setAttribute("aria-pressed", "true");
+  });
+  function point(event) {
+    const frame = event.target.closest(".work-image");
+    if (!lens.isConnected || frame !== lens.parentNode) return;
+    const rect = frame.getBoundingClientRect();
+    position(100 * (event.clientX - rect.left) / rect.width, 100 * (event.clientY - rect.top) / rect.height);
+  }
+  bench.addEventListener("pointerdown", point);
+  bench.addEventListener("pointermove", point);
+  button.addEventListener("keydown", (event) => {
+    if (!lens.isConnected) return;
+    if (event.key === "Escape") return closeLens();
+    const steps = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] };
+    const step = steps[event.key];
+    if (step) {
+      event.preventDefault();
+      position(x + step[0], y + step[1]);
+    }
+  });
+}
+
+const mobileMenu = document.querySelector(".mobile-menu");
+if (mobileMenu) {
+  const trigger = mobileMenu.querySelector("summary");
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenu.open) {
+      mobileMenu.open = false;
+      trigger.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!mobileMenu.open) return;
+    const link = event.target.closest(".mobile-links a");
+    if (link || !mobileMenu.contains(event.target)) mobileMenu.open = false;
+    if (link && link.pathname === location.pathname && link.hash) {
+      const heading = document.querySelector(link.hash)?.querySelector("h2");
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
+  });
+}
+
 // A lente de vidro da navegação mora em glass.js, ao lado deste arquivo. Carregada
 // daqui para as sete páginas pegarem sem cada HTML precisar de mais uma tag.
 if (document.currentScript) {
@@ -35,31 +113,6 @@ if (document.currentScript) {
       const r = vidro.getBoundingClientRect();
       vidro.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
     });
-  }
-
-  // Peças flutuando na abertura: parallax leve com o mouse e pausa fora da tela.
-  const zona = document.getElementById("float-zone");
-  if (zona && !reduz) {
-    // Movimento automático que passa de 5 s ao lado de conteúdo precisa de controle (WCAG 2.2.2).
-    // Em vez de um botão extra, as peças flutuam por 5 s e param; o parallax do mouse continua,
-    // porque esse é movimento pedido pelo próprio visitante.
-    setTimeout(() => zona.classList.add("is-still"), 5000);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([e]) => zona.classList.toggle("is-paused", !e.isIntersecting)).observe(zona);
-    }
-    if (temMouse) {
-      let quadro = 0;
-      addEventListener("pointermove", (e) => {
-        if (quadro) return; // no máximo uma atualização por quadro de tela
-        quadro = requestAnimationFrame(() => {
-          quadro = 0;
-          if (zona.classList.contains("is-paused")) return;
-          const x = (e.clientX / innerWidth - 0.5) * 12, y = (e.clientY / innerHeight - 0.5) * 12;
-          zona.style.setProperty("--px", x.toFixed(2));
-          zona.style.setProperty("--py", y.toFixed(2));
-        });
-      }, { passive: true });
-    }
   }
 
   // Títulos .split: cada palavra vira <span class="w"><span>palavra</span></span>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" itemscope itemtype="https://schema.org/WebSite">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://kaiquedev.pages.dev/assets/img/og.png">
   <meta property="og:url" content="https://kaiquedev.pages.dev/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://kaiquedev.pages.dev/">
+  <link itemprop="url" rel="canonical" href="https://kaiquedev.pages.dev/">
 
   <!-- Só a fonte dos títulos é pré-carregada: é ela que aparece primeiro, gigante. -->
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,6 +43,15 @@
         <a href="#perguntas">Dúvidas</a>
         <a class="btn small solid" href="briefing/">Começar projeto</a>
       </nav>
+      <details class="mobile-menu"><summary>Menu</summary>
+        <nav class="mobile-links" aria-label="Principal">
+        <a href="#escolha">Experimente</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#perguntas">Dúvidas</a>
+        <a class="btn small solid" href="briefing/">Começar projeto</a>
+      </nav>
+      </details>
     </div>
   </header>
 
@@ -55,33 +64,45 @@
         <span class="line"><span style="--i:2"><em>escolhido.</em></span></span>
       </h1>
 
-      <!-- Peças que flutuam ao lado do título: um site "se montando" no ar.
-           Só aparecem em telas largas; no celular o título ocupa tudo. -->
-      <div class="float-zone" id="float-zone" aria-hidden="true">
-        <span class="orb"></span>
-        <div class="piece glass p-browser" style="--depth:1.4;--dur:9s">
-          <div class="pb-bar"><b></b><b></b><b></b></div>
-          <div class="pb-body"><i class="w60"></i><i class="w90 strong"></i><i class="w40 pill"></i><div class="pb-row"><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="piece glass p-chip" style="--depth:2.2;--dur:7s;--delay:-2s"><span class="dot"></span>Proposta enviada</div>
-        <div class="piece glass p-swatch" style="--depth:0.8;--dur:11s;--delay:-5s"><i style="background:#2f4cf0"></i><i style="background:#0d1014"></i><i style="background:#dfe5ff"></i></div>
-        <svg class="piece p-cursor" style="--depth:2.8;--dur:6s;--delay:-1s" viewBox="0 0 24 24" width="28" height="28"><path d="M4 3l7 17 2.5-7L21 10.5z" fill="#0d1014" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
-      </div>
-
       <div class="hero-row">
-        <p class="lead">Eu sou o <strong>Kaique</strong>. Faço sites e sistemas sob medida, do rascunho ao ar.</p>
+        <p class="lead">Eu sou o <a href="#sobre" aria-label="Kaique, conhecer meu perfil técnico"><strong>Kaique</strong></a>. Faço sites e sistemas sob medida, do rascunho ao ar.</p>
         <div class="actions">
           <a class="btn solid magnet" href="#escolha">Descobrir o que você precisa <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn" href="#projetos">Ver projetos</a>
         </div>
       </div>
+      <fieldset class="workbench">
+        <legend class="sr-only">Explore um projeto</legend>
+        <input class="sr-only" type="radio" name="preview" id="preview-iejb" checked aria-label="IEJB Hub">
+        <input class="sr-only" type="radio" name="preview" id="preview-barbearia" aria-label="A Barbearia">
+        <input class="sr-only" type="radio" name="preview" id="preview-zuno" aria-label="Zuno">
+        <div class="work-screen">
+          <figure class="work-slide iejb">
+            <div class="work-image"><img src="projetos/iejb/img/hub-celular.webp" alt="Escala, avisos e agenda nos celulares dos membros." srcset="projetos/iejb/img/hub-previa.webp 720w, projetos/iejb/img/hub-celular.webp 1400w" sizes="(max-width: 780px) min(92vw, 550px), min(43vw, 490px)" fetchpriority="high"></div>
+            <figcaption><div><span class="mono">Sistema de gestão</span><strong>IEJB Hub</strong></div><a href="projetos/iejb/" aria-label="Ver case IEJB Hub">Ver case ↗</a></figcaption>
+          </figure>
+          <figure class="work-slide barbearia">
+            <div class="work-image"><img src="projetos/barbearia/img/barb-home.webp" alt="Página inicial da barbearia com acesso ao pedido de horário." loading="lazy"></div>
+            <figcaption><div><span class="mono">Site institucional</span><strong>A Barbearia</strong></div><a href="projetos/barbearia/" aria-label="Ver case A Barbearia">Ver case ↗</a></figcaption>
+          </figure>
+          <figure class="work-slide zuno">
+            <div class="work-image"><img src="projetos/zuno/img/zuno-hero.webp" alt="Abertura da marca fictícia Zuno, em preto e dourado." loading="lazy"></div>
+            <figcaption><div><span class="mono">Estudo de marca</span><strong>Zuno</strong></div><a href="projetos/zuno/" aria-label="Ver case Zuno">Ver case ↗</a></figcaption>
+          </figure>
+        </div>
+        <div class="work-tools">
+          <div class="work-picker"><label for="preview-iejb">IEJB Hub</label><label for="preview-barbearia">A Barbearia</label><label for="preview-zuno">Zuno</label></div>
+          <button type="button" class="work-zoom" aria-pressed="false" hidden>Lupa</button>
+        </div>
+        <p class="zoom-help" hidden>Toque na captura ou use as setas para mover a lupa.</p>
+      </fieldset>
     </section>
 
     <!-- 2. LABORATÓRIO: o visitante parte do problema, experimenta e descobre o que precisa.
          Sem JavaScript, cada card é um link direto para o briefing. -->
     <section class="sec wrap" id="escolha" aria-labelledby="escolha-title">
       <h2 class="sec-title split" id="escolha-title">O que está te atrapalhando?</h2>
-      <p class="sec-lead">Escolha o que mais se parece com você. Aqui você experimenta, não lê.</p>
+      <p class="sec-lead">Escolha um problema e teste combinações. Cada mudança aparece na simulação. Já sabe o que precisa? <a href="briefing/">Ir ao briefing</a>.</p>
 
       <div class="cards" id="cards">
         <a class="card tilt reveal" style="--d:0" href="briefing/?tipo=landing" data-lab="clientes">
@@ -158,7 +179,7 @@
           <div class="body">
             <span class="kind mono" style="view-transition-name:tipo-iejb">Site + sistema</span>
             <h3 style="view-transition-name:titulo-iejb">IEJB</h3>
-            <p>1º no Google e um app que organiza a igreja inteira.</p>
+            <p>Da escala de louvor à agenda pública da igreja.</p>
             <span class="go" aria-hidden="true">→</span>
           </div>
         </a>
@@ -170,7 +191,7 @@
           <div class="body">
             <span class="kind mono" style="view-transition-name:tipo-barbearia">Site institucional</span>
             <h3 style="view-transition-name:titulo-barbearia">A Barbearia</h3>
-            <p>Agendamento que sai pronto no WhatsApp.</p>
+            <p>Do serviço escolhido ao pedido de horário pelo WhatsApp.</p>
             <span class="go" aria-hidden="true">→</span>
           </div>
         </a>
@@ -193,23 +214,24 @@
     <section class="sec wrap" id="processo" aria-labelledby="processo-title">
       <h2 class="sec-title split" id="processo-title">Como funciona</h2>
       <ol class="steps" id="steps">
-        <li class="step"><span class="n" aria-hidden="true">01</span><h3>Briefing</h3><p>10 minutos, sem termos técnicos.</p></li>
-        <li class="step"><span class="n" aria-hidden="true">02</span><h3>Proposta</h3><p>Escopo, prazo e valor em até 1 dia útil.</p></li>
-        <li class="step"><span class="n" aria-hidden="true">03</span><h3>Construção</h3><p>Você acompanha e aprova cada etapa.</p></li>
-        <li class="step"><span class="n" aria-hidden="true">04</span><h3>Entrega</h3><p>No ar, no seu nome, com suporte.</p></li>
+        <li class="step"><span class="n" aria-hidden="true">01</span><h3>Briefing</h3><p>Você conta o que precisa. Respondo em até um dia útil após o envio.</p></li>
+        <li class="step"><span class="n" aria-hidden="true">02</span><h3>Proposta</h3><p>Alinhamos as necessidades. Você recebe escopo, prazo e valor para decidir.</p></li>
+        <li class="step"><span class="n" aria-hidden="true">03</span><h3>Construção</h3><p>Você acompanha as versões e aprova as etapas combinadas.</p></li>
+        <li class="step"><span class="n" aria-hidden="true">04</span><h3>Entrega</h3><p>Depois da aprovação, organizamos publicação, arquivos e acessos conforme a proposta.</p></li>
       </ol>
     </section>
 
     <!-- 5. SOBRE MIM: confiança -->
-    <section class="sec wrap" id="sobre" aria-labelledby="sobre-title">
+    <section itemscope itemtype="https://schema.org/Person" class="sec wrap" id="sobre" aria-labelledby="sobre-title">
       <div class="about">
         <figure class="portrait reveal">
           <img src="assets/img/kaique.webp" width="440" height="440" loading="lazy" alt="Foto de Kaique, de moletom, olhando para a câmera.">
           <span class="frame" aria-hidden="true"></span>
         </figure>
         <div>
-          <h2 class="split" id="sobre-title">Oi, eu sou o Kaique.</h2>
-          <p class="about-text">Estudo Sistemas para Internet na Fatec e crio sites e sistemas que começam pelo seu negócio, não pelo código.</p>
+          <h2 class="split" id="sobre-title">Oi, eu sou o <span itemprop="givenName">Kaique</span>.</h2>
+          <p class="about-text">Estudo Sistemas para Internet na Fatec São Roque, com conclusão prevista para 2028. Na Ibratec, trabalho com indicadores de produção e automatizo rotinas de relatórios com VBA e Power Query.</p>
+          <details class="perfil"><summary>Decisões técnicas nos projetos</summary><ul><li><a href="projetos/iejb/">IEJB Hub</a> · Acesso de membros e permissões no PostgreSQL.</li><li><a href="projetos/barbearia/">A Barbearia</a> · Formulário que transforma preferências em uma mensagem.</li><li><a href="projetos/zuno/">Zuno</a> · Tipografia, composição e responsividade de uma marca fictícia.</li></ul></details><p><a itemprop="sameAs" href="https://github.com/kaiquednzz">GitHub</a> · <a href="assets/curriculo-kaique-diniz.pdf" download>Baixar currículo (PDF)</a></p>
           <div class="stack">
             <p class="stack-label mono" id="stack-label">Com o que eu construo</p>
             <div class="stack-icons" role="group" aria-labelledby="stack-label">
@@ -236,20 +258,24 @@
         <h2 class="sec-title split" id="perguntas-title">Dúvidas</h2>
         <div class="qa">
           <details>
+            <summary>O que entra no projeto?</summary>
+            <div class="answer"><p>Uma landing page apresenta uma oferta e conduz a uma ação, como abrir o WhatsApp ou enviar um formulário. Um site institucional organiza serviços, páginas e contatos. Ambos podem incluir layout responsivo e SEO básico. Um sistema sob medida organiza dados e regras da operação, com painéis e permissões quando necessários. Os entregáveis ficam definidos na proposta.</p></div>
+          </details>
+          <details>
             <summary>Quanto tempo leva?</summary>
             <div class="answer"><p>Depende do projeto. O prazo vem por escrito na proposta, antes de qualquer pagamento.</p></div>
           </details>
           <details>
             <summary>Quanto custa?</summary>
-            <div class="answer"><p>O valor vem na proposta, em até 1 dia útil depois do briefing, sem compromisso.</p></div>
+            <div class="answer"><p>O valor depende das páginas, integrações e regras necessárias. Você recebe a proposta antes de decidir.</p></div>
           </details>
           <details>
             <summary>E o domínio e a hospedagem?</summary>
-            <div class="answer"><p>Ficam no seu nome. Para a maioria dos sites, a hospedagem pode custar zero.</p></div>
+            <div class="answer"><p>A proposta define titularidade, acessos e custos recorrentes, incluindo renovação do domínio e plano de hospedagem.</p></div>
           </details>
           <details>
             <summary>E depois que o site estiver no ar?</summary>
-            <div class="answer"><p>Eu entrego tudo explicado, ou sigo cuidando com manutenção mensal.</p></div>
+            <div class="answer"><p>A proposta especifica como você recebe os arquivos e quais atualizações, manutenção e suporte estão previstos.</p></div>
           </details>
         </div>
       </div>
@@ -279,7 +305,7 @@
         <ul>
           <li><a href="#escolha">Experimente</a></li>
           <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#processo">Como funciona</a></li>
+          <li><a href="#processo">Como funciona</a></li><li><a href="#sobre">Perfil técnico</a></li>
           <li><a href="briefing/">Briefing</a></li>
         </ul>
       </div>

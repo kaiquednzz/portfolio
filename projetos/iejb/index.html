@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>IEJB · Kaique</title>
-  <meta name="description" content="Como a IEJB saiu das planilhas: site no topo do Google e um app que organiza escala, agenda e avisos.">
+  <meta name="description" content="Como o Hub reúne escala, agenda e avisos da igreja e leva eventos ao site público.">
   <meta name="theme-color" content="#f1f3f5">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="IEJB · Kaique">
-  <meta property="og:description" content="Como a IEJB saiu das planilhas: site no topo do Google e um app que organiza escala, agenda e avisos.">
-  <meta property="og:image" content="https://kaiquedev.pages.dev/assets/img/og.png">
+  <meta property="og:description" content="Como o Hub reúne escala, agenda e avisos da igreja e leva eventos ao site público.">
+  <meta property="og:image" content="https://kaiquedev.pages.dev/projetos/iejb/img/social.jpg">
   <meta property="og:url" content="https://kaiquedev.pages.dev/projetos/iejb/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kaiquedev.pages.dev/projetos/iejb/">
@@ -40,6 +40,15 @@
         <a href="../../#perguntas">Dúvidas</a>
         <a class="btn small solid" href="../../briefing/">Começar projeto</a>
       </nav>
+      <details class="mobile-menu"><summary>Menu</summary>
+        <nav class="mobile-links" aria-label="Principal">
+        <a href="../../#escolha">Experimente</a>
+        <a href="../../#projetos" aria-current="page">Projetos</a>
+        <a href="../../#processo">Como funciona</a>
+        <a href="../../#perguntas">Dúvidas</a>
+        <a class="btn small solid" href="../../briefing/">Começar projeto</a>
+      </nav>
+      </details>
     </div>
   </header>
 
@@ -48,13 +57,13 @@
       <span class="eyebrow mono" style="view-transition-name:tipo-iejb">Site + sistema sob medida · Araçariguama/SP</span>
       <h1 id="t" style="view-transition-name:titulo-iejb">IEJB<span>.</span></h1>
       <div class="row">
-        <p>A igreja não aparecia no Google e vivia em planilhas e grupos de WhatsApp. Hoje tem site no topo da busca e um app que organiza tudo.</p>
+        <p>A escala ficava em planilhas e os avisos se perdiam entre conversas. O Hub reúne a rotina dos membros e alimenta a agenda pública da igreja.</p>
         <div class="tags mono"><span>No ar</span><span>Em uso pela igreja</span><span>2026</span></div>
       </div>
       <div class="nums" aria-label="Resultados">
-        <div class="num"><strong data-count="1" data-suffix="º">1º</strong><span>no Google para “iejb”</span></div>
-        <div class="num"><strong data-count="10" data-prefix="Top ">Top 10</strong><span>em “igreja evangélica em Araçariguama”</span></div>
-        <div class="num"><strong>R$ 0</strong><span>por mês em servidores</span></div>
+        <div class="num"><strong>Escala</strong><span>organizada por culto</span></div>
+        <div class="num"><strong>Agenda</strong><span>eventos do Hub chegam ao site</span></div>
+        <div class="num"><strong>Caixa</strong><span>acesso por permissão</span></div>
       </div>
     </section>
 
@@ -162,10 +171,11 @@
     <details class="how">
       <summary>Como foi feito</summary>
       <div class="how-body">
-        <div><h3>Regras antes do código</h3><p>Conversei com a igreja sobre quem monta a escala e quem pode ver o caixa, e escrevi as regras antes de programar.</p></div>
+        <div><h3>Regras antes do código</h3><p>As regras distinguem quem monta escalas, publica eventos e consulta o caixa.</p></div>
         <div><h3>Segurança no banco de dados</h3><p>Cada permissão é regra do banco, não só da tela. Ser administrador não dá acesso ao caixa.</p></div>
         <div><h3>Testado em celular de verdade</h3><p>Testes automáticos, verificação de acessibilidade e conferência final em iPhone e Android.</p></div>
       </div>
+      <figure><figcaption>Arquitetura do aplicativo</figcaption><p>Interface web (Vite + JavaScript) → cliente Supabase → Auth e PostgreSQL</p><p>O login identifica o membro. As políticas por linha no banco restringem os dados conforme suas permissões. A interface é hospedada no Cloudflare Workers.</p></figure>
       <div class="how-links">
         <a class="btn" href="https://iejb.com.br" target="_blank" rel="noopener">Visitar iejb.com.br ↗</a>
         <a class="btn" href="https://github.com/kaiquednzz/iejb-hub" target="_blank" rel="noopener">Código no GitHub ↗</a>
@@ -175,7 +185,7 @@
     <section class="case-cta" aria-labelledby="c">
       <div>
         <h2 id="c">O seu negócio ainda vive em planilha?</h2>
-        <p>Conte como funciona hoje. Eu respondo em até 1 dia útil.</p>
+        <p>Conte como funciona hoje.</p>
       </div>
       <a class="btn solid" href="../../briefing/?tipo=sistema">Começar o briefing <span class="arr" aria-hidden="true">→</span></a>
     </section>

@@ -10,11 +10,8 @@
   // Só aceita os quatro valores conhecidos. Qualquer outra coisa é ignorada.
   const TIPOS = ["landing", "institucional", "sistema", "ajuda"];
   const tipo = new URLSearchParams(location.search).get("tipo");
-  if (TIPOS.includes(tipo)) {
-    frame.dataset.tallySrc += "&tipo=" + tipo;
-    // Os links "abrir em outra página" levam a escolha junto.
-    document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach((a) => { a.href += "?tipo=" + tipo; });
-  }
+  const contexto = new URLSearchParams();
+  if (TIPOS.includes(tipo)) contexto.set("tipo", tipo);
 
   // Vindo do laboratório da home: mostra o que o visitante já descobriu.
   // Só valores conhecidos entram (lista fixa abaixo) e tudo vai por textContent.
@@ -24,13 +21,22 @@
     rotina: { caso: "Faço tudo na mão e as coisas se perdem.", sw: { junta: "Juntar tudo num lugar só", lembrete: "Lembrar o cliente sozinho", equipe: "Mais de uma pessoa usa" } }
   };
   const params = new URLSearchParams(location.search), lab = LAB[params.get("lab")], box = document.getElementById("contexto");
-  if (lab && box) {
+  if (Object.hasOwn(LAB, params.get("lab")) && box) {
     document.getElementById("ctx-caso").textContent = lab.caso;
-    const itens = (params.get("sw") || "").split(".").filter((k) => lab.sw[k]);
+    const escolhas = (params.get("sw") || "").split(".");
+    const itens = Object.keys(lab.sw).filter((k) => escolhas.includes(k));
+    contexto.set("lab", params.get("lab"));
+    if (itens.length) contexto.set("sw", itens.join("."));
     document.getElementById("ctx-lista").replaceChildren(...itens.map((k) => Object.assign(document.createElement("li"), { textContent: lab.sw[k] })));
     box.hidden = false;
   }
 
+  if (contexto.size) {
+    frame.dataset.tallySrc += "&" + contexto.toString();
+    document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach((link) => {
+      link.search = contexto.toString();
+    });
+  }
   // O script do Tally preenche o src do iframe e ajusta a altura sozinho.
   const s = document.createElement("script");
   s.src = "https://tally.so/widgets/embed.js";

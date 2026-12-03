@@ -29,7 +29,7 @@
 .sketch i { display: block; border: 1px dashed var(--wire); border-radius: 4px; }
 .sketch .top-row { display: flex; justify-content: space-between; }
 .sketch .top-row i { width: 22%; height: 14px; }
-.sketch .mid { display: grid; place-items: center; font: 800 clamp(3rem, 12vw, 7rem)/1 var(--f-display); color: var(--line-strong); letter-spacing: -0.04em; }
+.sketch .mid { display: grid; place-items: center; font: 800 clamp(3rem, 12vw, 7rem)/1 var(--f-display); color: var(--soft); letter-spacing: -0.04em; }
 .sketch .bot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
 .sketch .bot i { height: 36px; }
 .sketch .tag { position: absolute; top: -12px; left: 16px; background: var(--paper); color: var(--pencil); padding: 0 8px; }

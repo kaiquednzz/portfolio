@@ -32,6 +32,9 @@
 }
 
 .lab-ask { color: var(--pencil); }
+@media (max-width: 860px) and (max-height: 680px) {
+  .stage .browser { position: static; }
+}
 .stage[data-modo="exp"] .phase-label { display: none; }
 .stage { --t-demo: 420ms; } /* revelação das demonstrações: expressiva, abaixo de 600 ms */
 
