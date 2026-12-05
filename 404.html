@@ -11,11 +11,30 @@
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/motion.css">
+  <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap glass">
       <a class="brand" href="/" aria-label="Kaique, página inicial">kaique<span>.</span></a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="/#escolha">Experimente</a>
+        <a href="/#projetos">Projetos</a>
+        <a href="/#processo">Como funciona</a>
+        <a href="/#perguntas">Dúvidas</a>
+        <a class="btn small solid" href="/briefing/">Começar projeto</a>
+      </nav>
+      <a class="btn small solid header-cta" href="/briefing/">Começar</a>
+      <details class="mobile-menu"><summary>Menu</summary>
+        <nav class="mobile-links" aria-label="Principal">
+        <a href="/#escolha">Experimente</a>
+        <a href="/#projetos">Projetos</a>
+        <a href="/#processo">Como funciona</a>
+        <a href="/#perguntas">Dúvidas</a>
+        <a class="btn small solid" href="/briefing/">Começar projeto</a>
+      </nav>
+      </details>
     </div>
   </header>
   <main id="conteudo" class="wrap page">
@@ -24,7 +43,7 @@
         <span class="eyebrow mono">Erro 404</span>
         <h1>Essa página ficou no rascunho.</h1>
         <p>O endereço pode ter mudado ou nunca ter existido. O resto do site está no lugar.</p>
-        <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="actions">
           <a class="btn solid" href="/">Ir para o início</a>
           <a class="btn" href="/#projetos">Ver projetos</a>
         </div>

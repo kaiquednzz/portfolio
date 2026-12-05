@@ -41,3 +41,14 @@
 .contexto ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .contexto ul:empty { display: none; }
 .contexto li { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line-strong); font-size: 0.9rem; }
+
+/* 404: o rascunho entra e o "404" balança devagar, como uma folha solta na mesa. */
+@media (prefers-reduced-motion: no-preference) {
+  .lost > div:first-child > * { animation: fadeUp 800ms var(--ease) both; }
+  .lost > div:first-child > :nth-child(2) { animation-delay: 80ms; }
+  .lost > div:first-child > :nth-child(3) { animation-delay: 180ms; }
+  .lost > div:first-child > :nth-child(4) { animation-delay: 260ms; }
+  .lost .sketch { animation: fadeUp 1000ms var(--ease) 200ms both; }
+  .lost .sketch .mid { animation: folha 7s ease-in-out 1.2s infinite alternate; transform-origin: 50% 80%; }
+  @keyframes folha { from { transform: rotate(-1.5deg) translateY(0); } to { transform: rotate(1.5deg) translateY(-6px); } }
+}

@@ -23,7 +23,7 @@
    o texto continua legível e a lente de vidro da navegação deixa de refratar. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--line-strong); }
-  .gl-body { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(47, 76, 240, 0.12); }
+  .nav-pill { background: rgba(47, 76, 240, 0.12); }
 }
 /* Navegador sem backdrop-filter: vidro vira um cartão quase opaco, legível igual. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -55,10 +55,11 @@
 .brand span { color: var(--pencil); }
 .site-nav { position: relative; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); touch-action: pan-y; }
 .site-nav a:not(.btn) { color: var(--soft); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding-block: 12px; transition: color var(--t-micro) var(--ease); }
-.site-nav a:not(.btn):hover, .site-nav a[aria-current="page"], .site-nav a.gl-on { color: var(--ink); }
-.mobile-menu { display: none; }
+.site-nav a:not(.btn):hover, .site-nav a[aria-current="page"], .site-nav a.is-on { color: var(--ink); }
+.mobile-menu, .site-header .header-cta { display: none; }
 @media (max-width: 760px) {
   .site-nav { display: none; }
+  .site-header .header-cta { display: inline-flex; margin-left: auto; }
   .site-header .wrap { overflow: visible; }
   .mobile-menu { display: block; }
   .mobile-menu summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px 16px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
@@ -72,32 +73,33 @@
     border: 1px solid var(--line-strong); border-radius: var(--radius);
     box-shadow: 0 8px 24px rgb(18 21 26 / 12%);
   }
-  .mobile-links a { padding: 12px; min-height: 44px; }
+  .mobile-links a { display: flex; align-items: center; padding: 10px 14px; min-height: 48px; border-radius: 10px; text-decoration: none; font: 600 1.05rem/1.2 var(--f-body); color: var(--ink); transition: background var(--t-micro) var(--ease); }
+  .mobile-links a:active { background: var(--paper-2); }
+  .mobile-links a[aria-current="page"] { color: var(--pencil); }
+  .mobile-links .btn { display: none; } /* o "Começar" já está à vista no cabeçalho */
 }
+/* O menu abre a partir do botão (canto de cima à direita) e os links descem em cascata. */
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .mobile-menu[open] .mobile-links { animation: menu-enter var(--t-micro) var(--ease); }
-  @keyframes menu-enter { from { opacity: 0; translate: 0 -4px; } }
+  .mobile-menu[open] .mobile-links { transform-origin: top right; animation: menu-abre 420ms var(--spring) both; }
+  .mobile-menu[open] .mobile-links a { animation: menu-item 380ms var(--ease) both; animation-delay: calc(60ms + var(--n, 0) * 45ms); }
+  .mobile-links a:nth-child(2) { --n: 1; } .mobile-links a:nth-child(3) { --n: 2; }
+  .mobile-links a:nth-child(4) { --n: 3; } .mobile-links a:nth-child(5) { --n: 4; }
+  @keyframes menu-abre { from { opacity: 0; transform: scale(0.92) translateY(-6px); } }
+  @keyframes menu-item { from { opacity: 0; transform: translateY(-6px); } }
 }
 
-/* ---------- Lente de vidro da navegação (assets/js/glass.js) ----------
-   A forma, a borda e a sombra são desenhadas em SVG pelo JS, a cada quadro, a partir
-   da física da mola. Aqui mora só o material: um corpo translúcido com brilho que
-   segue o mouse (--hx) e que fica mais vivo quanto mais a lente estica (--s).
-   Sem JavaScript a lente nem existe: os links continuam iguais. */
-.gl { position: absolute; z-index: 2; pointer-events: none; --s: 0; --p: 0; --hx: 50%; contain: layout style; }
-.gl-body, .gl-svg { position: absolute; top: 0; left: 0; opacity: 0; }
-.gl-svg { width: 100%; height: 100%; overflow: visible; }
-.gl-body {
-  height: 100%;
-  background:
-    radial-gradient(70px 34px at var(--hx) 22%, rgba(255, 255, 255, calc(0.55 + var(--s) * 0.4)), transparent 72%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.06) 55%, rgba(47, 76, 240, 0.09));
-  -webkit-backdrop-filter: blur(1px) saturate(1.6) brightness(1.03);
-  backdrop-filter: blur(1px) saturate(1.6) brightness(1.03);
+/* ---------- Marcador da navegação (assets/js/glass.js) ----------
+   Uma pílula atrás do link da seção atual. O JS move as duas bordas com
+   molas; aqui mora só o material: um tom de tinta bem leve com um fio de
+   luz em cima, para parecer uma peça encaixada no vidro do cabeçalho. */
+.nav-pill {
+  position: absolute; left: 0; top: 50%; z-index: -1; height: 36px; width: 0;
+  border-radius: 999px; pointer-events: none; opacity: 0;
+  background: rgba(13, 16, 20, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(13, 16, 20, 0.05);
+  transform-origin: center;
 }
-/* Chromium: o aro da lente empurra o texto de trás para o centro (refração real do que está atrás). */
-.gl.gl-refrata .gl-body { -webkit-backdrop-filter: url(#gl-refrata) blur(0.6px) saturate(1.6) brightness(1.03); backdrop-filter: url(#gl-refrata) blur(0.6px) saturate(1.6) brightness(1.03); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .gl-body { background: rgba(255, 255, 255, 0.5); } }
+.site-nav { isolation: isolate; }
 
 /* Âncoras não ficam escondidas atrás do cabeçalho fixo. */
 [id] { scroll-margin-top: 100px; }
@@ -121,6 +123,8 @@
 .btn .arr { transition: transform var(--t-micro) var(--ease); }
 @media (hover: hover) and (pointer: fine) { .btn:hover .arr { transform: translateX(4px); } }
 
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
 .linkish {
   all: unset; cursor: pointer; color: var(--soft); font-size: 0.92rem;
   text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center;
@@ -132,13 +136,6 @@
    Só o título, grande, sem subtítulo nem régua: o conteúdo explica o resto. */
 .sec { padding-block: var(--section) 0; }
 .sec-title { margin-bottom: clamp(28px, 4vw, 48px); }
-.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
-.sec-head p { color: var(--soft); max-width: 42ch; justify-self: end; }
-@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } .sec-head p { justify-self: start; } }
-
-/* Traço que se desenha: vira uma "régua" sob o título. */
-.rule { height: 1px; background: var(--ink); transform-origin: left; }
-.rule.pencil { background: var(--pencil); width: 120px; margin-top: 16px; height: 2px; }
 
 /* ---------- Rodapé: uma linha só ----------
    O HTML ainda tem os grupos "Navegar" e "Contato" (bom para leitor de tela),

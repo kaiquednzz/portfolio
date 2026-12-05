@@ -4,40 +4,89 @@
    ===================================================================== */
 
 /* ---------- 1. Abertura ---------- */
-.hero { position: relative; padding-block: clamp(40px, 8vw, 104px) clamp(56px, 8vw, 104px); isolation: isolate; }
-/* A grade de prancheta só aparece aqui, sumindo para baixo.
-   No resto do site o fundo fica limpo para não competir com o conteúdo. */
-.hero::before {
+/* A prancheta: grade de papel sumindo para baixo. Uma segunda grade, em lápis azul,
+   só aparece num círculo de luz. No computador a luz segue o mouse (--gx/--gy, via
+   main.js); no celular ela passeia sozinha, devagar. É a "mão" de quem desenha. */
+@property --gx { syntax: "<percentage>"; inherits: true; initial-value: 28%; }
+@property --gy { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
+@property --gl { syntax: "<number>"; inherits: true; initial-value: 0.55; }
+
+.hero {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); grid-template-areas: "title work" "intro work";
+  align-content: center; gap: 28px clamp(28px, 4vw, 60px);
+  padding-block: clamp(40px, 8vw, 104px) clamp(56px, 8vw, 104px);
+}
+.hero::before, .hero::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   inset: -68px calc(50% - 50vw) 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+.hero::before {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
   mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
 }
-.hero h1 {
-  font-size: clamp(2.7rem, 7.6vw, 6rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  margin-top: clamp(28px, 6vw, 72px);
-  max-width: none;
+.hero::after {
+  background-image: linear-gradient(rgba(47, 76, 240, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 76, 240, 0.5) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(300px 300px at var(--gx) var(--gy), #000, transparent 70%), linear-gradient(to bottom, #000 30%, transparent 95%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(300px 300px at var(--gx) var(--gy), #000, transparent 70%), linear-gradient(to bottom, #000 30%, transparent 95%);
+  mask-composite: intersect;
+  opacity: var(--gl);
+  transition: --gl 700ms var(--ease);
 }
-.hero h1 em { font-style: normal; color: var(--pencil); }
-.hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hero.is-tracing { --gl: 1; }
+@media (hover: none), (pointer: coarse) {
+  .hero::after { animation: passeia 22s ease-in-out infinite alternate; }
+  @keyframes passeia {
+    0% { --gx: 18%; --gy: 30%; } 35% { --gx: 62%; --gy: 22%; }
+    70% { --gx: 80%; --gy: 58%; } 100% { --gx: 34%; --gy: 70%; }
+  }
+}
+
+.hero h1 { grid-area: title; align-self: end; margin: 0; font-size: clamp(3rem, 5.2vw, 5rem); line-height: 0.95; letter-spacing: -0.035em; }
+.hero h1 .line { display: block; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .hero h1 .line > span { display: inline-block; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); grid-template-areas: "title work" "intro work"; align-content: center; gap: 28px clamp(28px, 4vw, 60px); }
-.hero h1 { grid-area: title; align-self: end; margin: 0; font-size: clamp(3rem, 6.2vw, 5.4rem); }
+.hero h1 em { position: relative; display: inline-block; font-style: normal; color: var(--pencil); }
+/* O lápis circula a palavra que importa, como numa revisão de rascunho. */
+.hero h1 .circulo { position: absolute; left: -7%; top: -30%; width: 114%; max-width: none; height: 160%; overflow: visible; pointer-events: none; }
+.hero h1 .circulo path { fill: none; stroke: var(--pencil); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.85; }
 .hero-row { grid-area: intro; align-self: start; display: grid; gap: 24px; }
+.hero .lead { max-width: 34ch; color: var(--soft); font-size: clamp(1.1rem, 1.7vw, 1.3rem); }
+.hero .lead strong { color: var(--ink); font-weight: 700; }
+
+/* A bancada: as três capturas ficam empilhadas. A escolhida entra por cima com um
+   corte da esquerda para a direita (como uma folha passando) e a foto assenta
+   enquanto entra. A anterior só some depois que a nova cobriu tudo. */
 .workbench { grid-area: work; position: relative; align-self: center; min-width: 0; padding: 7px; margin: 0; border: 1px solid var(--line-strong); border-radius: 24px; background: linear-gradient(145deg, #fff, var(--paper-2)); box-shadow: inset 0 1px 2px white, 0 18px 48px -25px #24315065; }
-.work-screen { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
-.work-slide { display: none; margin: 0; }
+.work-screen { position: relative; display: grid; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.work-slide { grid-area: 1 / 1; margin: 0; visibility: hidden; z-index: 0; transition: visibility 0s 760ms; }
+.work-image { aspect-ratio: 1.7; position: relative; overflow: hidden; background: var(--paper); clip-path: inset(0 100% 0 0); transition: clip-path 0s 760ms; }
+.work-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; scale: 1.08; transition: scale 0s 760ms; }
+.work-slide figcaption > * { opacity: 0; translate: 0 10px; transition: opacity 160ms var(--ease-exit), translate 0s 160ms; }
 #preview-iejb:checked ~ .work-screen .iejb,
 #preview-barbearia:checked ~ .work-screen .barbearia,
-#preview-zuno:checked ~ .work-screen .zuno { display: block; }
-.work-image { aspect-ratio: 1.7; position: relative; overflow: hidden; background: var(--paper); }
-.work-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+#preview-zuno:checked ~ .work-screen .zuno { visibility: visible; z-index: 1; transition: visibility 0s; }
+#preview-iejb:checked ~ .work-screen .iejb .work-image,
+#preview-barbearia:checked ~ .work-screen .barbearia .work-image,
+#preview-zuno:checked ~ .work-screen .zuno .work-image { clip-path: inset(0); transition: clip-path 760ms var(--ease); }
+#preview-iejb:checked ~ .work-screen .iejb img,
+#preview-barbearia:checked ~ .work-screen .barbearia img,
+#preview-zuno:checked ~ .work-screen .zuno img { scale: 1; transition: scale 1400ms var(--ease); }
+#preview-iejb:checked ~ .work-screen .iejb figcaption > *,
+#preview-barbearia:checked ~ .work-screen .barbearia figcaption > *,
+#preview-zuno:checked ~ .work-screen .zuno figcaption > * { opacity: 1; translate: 0 0; transition: opacity 420ms var(--ease) 260ms, translate 600ms var(--ease) 260ms; }
+#preview-iejb:checked ~ .work-screen .iejb figcaption > :last-child,
+#preview-barbearia:checked ~ .work-screen .barbearia figcaption > :last-child,
+#preview-zuno:checked ~ .work-screen .zuno figcaption > :last-child { transition-delay: 340ms; }
+/* Barra de tempo da troca automática: quem manda no ritmo é a animação (main.js ouve o fim dela). */
+.work-progress { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 3px; background: var(--pencil); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+.workbench.is-auto .work-progress { animation: progresso var(--auto, 6s) linear forwards; }
+.workbench.is-auto.is-paused .work-progress { animation-play-state: paused; }
+.workbench:not(.is-auto) .work-progress { opacity: 0; transition: opacity var(--t-micro); }
+@keyframes progresso { to { transform: scaleX(1); } }
+
 .work-slide figcaption, .work-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .work-slide figcaption { padding: 12px 16px; }
 .work-slide figcaption strong { display: block; font: 750 1.5rem/1.1 var(--f-display); }
@@ -48,39 +97,38 @@
 .work-picker::before { content: ""; position: absolute; inset: 1px auto 1px 1px; z-index: -1; width: calc((100% - 2px) / 3); border-radius: inherit; background: linear-gradient(160deg, white, #fafbffcc); box-shadow: inset 0 1px 1px white, 0 2px 5px #17254429; transition: transform var(--t-move) var(--spring); }
 #preview-barbearia:checked ~ .work-tools .work-picker::before { transform: translateX(100%); }
 #preview-zuno:checked ~ .work-tools .work-picker::before { transform: translateX(200%); }
-.work-picker label, .work-zoom { font: 650 .82rem/1.1 var(--f-body); cursor: pointer; text-align: center; }
+.work-picker label, .work-zoom { font: 650 .82rem/1.1 var(--f-body); cursor: pointer; text-align: center; color: var(--soft); transition: color var(--t-micro) var(--ease), transform var(--t-micro) var(--ease); }
+.work-picker label:active, .work-zoom:active { transform: scale(0.96); }
+#preview-iejb:checked ~ .work-tools label[for="preview-iejb"],
+#preview-barbearia:checked ~ .work-tools label[for="preview-barbearia"],
+#preview-zuno:checked ~ .work-tools label[for="preview-zuno"] { color: var(--ink); }
 .work-zoom { border-radius: 999px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); }
 .work-zoom[aria-pressed="true"] { color: white; background: var(--pencil); }
 .workbench input:focus-visible ~ .work-tools .work-picker { outline: 2px solid var(--pencil); outline-offset: 2px; }
-.work-lens { position: absolute; inset: 0; pointer-events: none; clip-path: circle(48px at var(--x) var(--y)); }
-.work-lens img { transform: scale(2); transform-origin: var(--x) var(--y); }
+.work-lens { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: circle(48px at var(--x) var(--y)); }
+.work-lens img { scale: 1; transform: scale(2); transform-origin: var(--x) var(--y); }
 .work-lens::after { content: ""; position: absolute; width: 96px; height: 96px; left: var(--x); top: var(--y); translate: -50% -50%; border-radius: 50%; box-shadow: inset 0 0 0 2px white, inset 0 0 0 4px #17254455, inset 2px 3px 9px #fff8; }
 .zoom-help { padding: 8px 10px; font-size: .85rem; color: var(--soft); }
 .workbench [hidden] { display: none; }
-.perfil { margin-block: 20px; border-block: 1px solid var(--line-strong); }
-.perfil summary { cursor: pointer; padding: 14px 0; font-weight: 650; }
-.perfil ul { padding: 0 0 16px 20px; }
-@media (max-width: 780px) {
+
+@media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "intro" "work"; padding-block: 40px 54px; gap: 20px; }
   .workbench { width: 100%; max-width: 560px; }
-  .hero h1 { font-size: clamp(2.8rem, 9vw, 4.8rem); }
+  .hero h1 { font-size: clamp(2.8rem, 11vw, 4.8rem); }
   .work-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .work-picker label { padding-inline: 4px; }
 }
+
+/* ---------- 2. O que você precisa? (escolha imersiva) ---------- */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) {
+  .cards { grid-template-columns: 1fr; }
   .cards .card { display: grid; grid-template-columns: 54px 1fr; column-gap: 12px; row-gap: 3px; padding: 14px 40px 14px 12px; }
   .cards .card .thumb { grid-row: span 2; width: 54px; align-self: center; }
   .cards .card .go { right: 8px; top: calc(50% - 14px); width: 28px; height: 28px; }
   .cards .card h3 { margin: 0; }
 }
-.hero .lead { max-width: 34ch; color: var(--soft); font-size: clamp(1.1rem, 1.7vw, 1.3rem); }
-.hero .lead strong { color: var(--ink); font-weight: 700; }
-.actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-/* ---------- 2. O que você precisa? (escolha imersiva) ---------- */
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 460px) { .cards { grid-template-columns: 1fr; } }
 .card {
   position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; min-height: 230px;
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
@@ -91,7 +139,7 @@
 .card .thumb { flex: 1; min-height: 92px; border: 1px dashed var(--wire); border-radius: 8px; padding: 8px; display: grid; gap: 5px; align-content: start; }
 .card .thumb i { display: block; border: 1px dashed var(--wire); border-radius: 3px; height: 10px; transition: border-color var(--t-micro) var(--ease); }
 .card:hover .thumb i, .card:focus-visible .thumb i { border-color: var(--pencil); }
-.card h3 { font-size: 1.35rem; line-height: 1.1; letter-spacing: -0.02em; margin-top: 6px; }
+.card h3 { line-height: 1.1; letter-spacing: -0.02em; margin-top: 6px; }
 .card p { color: var(--soft); font-size: 0.95rem; line-height: 1.4; }
 /* Seta redonda no canto: diz "clique" sem precisar de texto. */
 .go {
@@ -107,7 +155,7 @@ a:focus-visible .go { transform: rotate(-45deg); }
 
 /* O palco: o card escolhido se abre e o site se monta lá dentro. */
 .stage {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 48px); align-items: start;
+  display: grid; align-items: start;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-l); padding: clamp(18px, 3vw, 32px);
 }
 .stage .row-links { display: flex; gap: 18px; flex-wrap: wrap; }

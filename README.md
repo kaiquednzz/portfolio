@@ -10,7 +10,8 @@ Meu portfólio de desenvolvedor web: sites e sistemas sob medida, do rascunho ao
 
 - **Prancheta.** Na abertura, escolha um dos três projetos e amplie os detalhes da captura usando a lupa. A seleção também funciona sem JavaScript.
 - **Laboratório.** Na home, você parte do problema (não do nome do serviço), mexe numa demonstração que reage a cada escolha e recebe uma leitura honesta do que precisa, inclusive quando o mais simples basta. As escolhas ficam em memória enquanto você explora. Ao abrir o briefing, as opções reconhecidas seguem pela URL até o formulário Tally.
-- **Navegação de vidro.** Uma lente elástica marca a seção atual e escorrega até o link em foco. A forma é um caminho SVG com mola por ponta; no Chromium ela também dobra o texto de trás (refração). Nos demais navegadores é vidro sem refração. Código em `assets/js/glass.js`, valores ajustáveis no objeto `CFG`.
+- **Navegação.** Uma pílula marca a seção atual e escorrega até o link sob o mouse ou o foco, com uma mola em cada borda (estica na viagem, assenta no tamanho do link). O texto nunca é deformado. Código em `assets/js/glass.js`, molas ajustáveis nas constantes do topo.
+- **Abertura viva.** O título, o texto e a bancada entram em ondas só com CSS, e o lápis circula "escolhido." por último. A grade da prancheta acende em azul sob o mouse (no celular a luz passeia sozinha). A bancada troca de projeto a cada 6 s com um corte animado e para assim que o visitante escolhe um.
 - **Cases para mexer.** Cada projeto tem uma página curta onde dá para arrastar, tocar e ver como ele funciona: [IEJB](https://kaiquedev.pages.dev/projetos/iejb/), [A Barbearia](https://kaiquedev.pages.dev/projetos/barbearia/) e [Zuno](https://kaiquedev.pages.dev/projetos/zuno/).
 - **Briefing.** Um formulário que já chega com o tipo de projeto marcado.
 

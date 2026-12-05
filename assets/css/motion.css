@@ -17,15 +17,28 @@ html { scroll-behavior: smooth; }
    para a outra. O cabeçalho tem nome próprio e fica parado.
    Funciona no Chrome, Edge e Safari recentes; nos outros, a troca é normal. */
 @view-transition { navigation: auto; types: pagina; }
-html:active-view-transition-type(pagina)::view-transition-old(root) { animation: sai 260ms var(--ease) both; }
-html:active-view-transition-type(pagina)::view-transition-new(root) { animation: entra 380ms var(--ease) 40ms both; }
-html:active-view-transition-type(pagina)::view-transition-group(*) { animation-duration: 650ms; animation-timing-function: var(--ease); }
-@keyframes sai   { to   { opacity: 0; transform: translateY(-14px) scale(0.985); } }
-@keyframes entra { from { opacity: 0; transform: translateY(16px); } }
+html:active-view-transition-type(pagina)::view-transition-old(root) { animation: sai 240ms var(--ease-exit) both; }
+html:active-view-transition-type(pagina)::view-transition-new(root) { animation: entra 520ms var(--ease) 60ms both; }
+html:active-view-transition-type(pagina)::view-transition-group(*) { animation-duration: 620ms; animation-timing-function: var(--ease); }
+@keyframes sai   { to   { opacity: 0; transform: translateY(-10px) scale(0.99); } }
+@keyframes entra { from { opacity: 0; transform: translateY(18px); } }
 
-@keyframes draw  { from { transform: scaleX(0); } }
-@keyframes rise  { from { transform: translateY(105%); } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- Abertura: a prancheta se monta ----------
+   Só CSS, então não depende do JavaScript: se o script falhar, tudo aparece igual.
+   O título lê-se em menos de meio segundo (a primeira linha começa em 60 ms); o
+   resto vem em ondas e o lápis circula "escolhido." por último, como a assinatura. */
+.hero h1 .line > span { animation: sobe 950ms var(--ease) both; animation-delay: calc(60ms + var(--i, 0) * 110ms); }
+@keyframes sobe { from { opacity: 0; transform: translateY(0.42em); } }
+.hero .lead { animation: fadeUp 800ms var(--ease) 380ms both; }
+.hero .actions { animation: fadeUp 800ms var(--ease) 480ms both; }
+.hero .workbench { animation: pousa 1200ms var(--ease) 240ms both; }
+@keyframes pousa { from { opacity: 0; transform: translateY(28px) rotate(-1.2deg) scale(0.97); } }
+.hero::before { animation: papel 1400ms var(--ease) both; }
+@keyframes papel { from { opacity: 0; } }
+.hero h1 .circulo path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: circula 1300ms cubic-bezier(0.65, 0, 0.35, 1) 950ms forwards; }
+@keyframes circula { to { stroke-dashoffset: 0; } }
 
 
 /* ---------- Revelar ao rolar ---------- */
@@ -67,7 +80,7 @@ html:active-view-transition-type(pagina)::view-transition-group(*) { animation-d
 
 /* ---------- Botão magnético ----------
    O botão principal "puxa" um pouco na direção do mouse (propriedade translate). */
-.magnet { translate: var(--bx, 0px) var(--by, 0px); transition: translate 300ms var(--ease), transform var(--t-micro) var(--ease), background var(--t-micro) var(--ease); }
+.magnet { translate: var(--bx, 0px) var(--by, 0px); transition: translate 420ms var(--spring), transform var(--t-micro) var(--ease), background var(--t-micro) var(--ease), color var(--t-micro) var(--ease), border-color var(--t-micro) var(--ease); }
 
 /* ---------- Escolha: rascunho -> pronto ---------- */
 .b {
@@ -111,7 +124,8 @@ html:active-view-transition-type(pagina)::view-transition-group(*) { animation-d
     animation-delay: 0ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important;
   }
   html { scroll-behavior: auto !important; }
-  .project .shot img { animation: none !important; }
+  .project .shot img, .hero::after { animation: none !important; }
+  .hero h1 .circulo path { stroke-dashoffset: 0; }
   .js .split .w > span { translate: none; }
   @view-transition { navigation: none; }
 }

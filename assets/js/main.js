@@ -7,8 +7,22 @@
 // começar escondido para depois aparecer (ver .js .reveal em motion.css).
 document.documentElement.classList.add("js");
 
+// Cada comportamento roda isolado: se um quebrar, os outros continuam e,
+// principalmente, nada que começa escondido (.reveal, .split) fica preso
+// invisível. É a "regra de prata" do motion.css levada a sério.
+const seguro = (nome, fn) => {
+  try { fn(); } catch (erro) {
+    console.error(`[main.js] ${nome}:`, erro);
+    document.querySelectorAll(".reveal, .split, .stack").forEach((el) => el.classList.add("is-in"));
+  }
+};
+const reduzMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+const temMouseFino = matchMedia("(hover: hover) and (pointer: fine)");
+
+seguro("bancada", () => {
 const bench = document.querySelector(".workbench");
-if (bench) {
+if (!bench) return;
+{
   const button = bench.querySelector(".work-zoom");
   const help = bench.querySelector(".zoom-help");
   const lens = document.createElement("div");
@@ -60,10 +74,46 @@ if (bench) {
       position(x + step[0], y + step[1]);
     }
   });
-}
 
+  // Troca automática: a bancada mostra os três projetos sozinha, um a cada 6 s,
+  // com a barra azul embaixo marcando o tempo. Ela pausa com o mouse ou o foco
+  // em cima, fora da tela e com a aba escondida, e para de vez assim que o
+  // visitante escolhe um projeto ou abre a lupa. Movimento reduzido: não liga.
+  if (reduzMovimento.matches) return;
+  const radios = [...bench.querySelectorAll('input[name="preview"]')];
+  const barra = bench.querySelector(".work-progress");
+  if (radios.length < 2 || !barra) return;
+  const pausas = new Set();
+  const pausa = (motivo, sim) => { sim ? pausas.add(motivo) : pausas.delete(motivo); bench.classList.toggle("is-paused", pausas.size > 0); };
+  const recomeca = () => { bench.classList.remove("is-auto"); void barra.offsetWidth; bench.classList.add("is-auto"); };
+  const para = () => { bench.classList.remove("is-auto", "is-paused"); barra.removeEventListener("animationend", proximo); };
+  function proximo() {
+    const i = radios.findIndex((r) => r.checked);
+    const r = radios[(i + 1) % radios.length];
+    r.checked = true;
+    closeLens();
+    recomeca();
+  }
+  barra.addEventListener("animationend", proximo);
+  bench.addEventListener("change", (e) => { if (e.isTrusted) para(); });
+  button.addEventListener("click", para);
+  bench.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pausa("mouse", true); });
+  bench.addEventListener("pointerleave", () => pausa("mouse", false));
+  bench.addEventListener("focusin", () => pausa("foco", true));
+  bench.addEventListener("focusout", () => pausa("foco", false));
+  document.addEventListener("visibilitychange", () => pausa("aba", document.hidden));
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => pausa("fora", !e.isIntersecting), { threshold: 0.35 }).observe(bench);
+  }
+  // Começa depois que a abertura assentou, para não disputar atenção com o título.
+  setTimeout(recomeca, 1600);
+}
+});
+
+seguro("menu", () => {
 const mobileMenu = document.querySelector(".mobile-menu");
-if (mobileMenu) {
+if (!mobileMenu) return;
+{
   const trigger = mobileMenu.querySelector("summary");
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && mobileMenu.open) {
@@ -84,8 +134,9 @@ if (mobileMenu) {
     }
   });
 }
+});
 
-// A lente de vidro da navegação mora em glass.js, ao lado deste arquivo. Carregada
+// O marcador da navegação mora em glass.js, ao lado deste arquivo. Carregada
 // daqui para as sete páginas pegarem sem cada HTML precisar de mais uma tag.
 if (document.currentScript) {
   const g = document.createElement("script");
@@ -94,8 +145,8 @@ if (document.currentScript) {
   document.head.append(g);
 }
 
-(() => {
-  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+seguro("movimento", () => {
+  const reduz = reduzMovimento.matches;
 
   // Cabeçalho ganha uma linha embaixo quando a página sai do topo.
   const header = document.querySelector(".site-header");
@@ -107,12 +158,31 @@ if (document.currentScript) {
 
   // Vidro do cabeçalho: o reflexo de luz acompanha o mouse.
   const vidro = header && header.querySelector(".wrap");
-  const temMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const temMouse = temMouseFino.matches;
   if (vidro && temMouse && !reduz) {
     vidro.addEventListener("pointermove", (e) => {
       const r = vidro.getBoundingClientRect();
       vidro.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
     });
+  }
+
+  // Prancheta da abertura: a grade azul acende onde o mouse passa, como uma
+  // lanterna sobre o papel. Um quadro por vez (rAF), nunca um cálculo por evento.
+  const hero = document.querySelector(".hero");
+  if (hero && temMouse && !reduz && CSS.registerProperty !== undefined) {
+    let px = 0, py = 0, pendente = 0;
+    const aplica = () => {
+      pendente = 0;
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--gx", ((px - r.left) / r.width) * 100 + "%");
+      hero.style.setProperty("--gy", ((py - r.top + 68) / (r.height + 68)) * 100 + "%");
+    };
+    hero.addEventListener("pointermove", (e) => {
+      px = e.clientX; py = e.clientY;
+      hero.classList.add("is-tracing");
+      if (!pendente) pendente = requestAnimationFrame(aplica);
+    });
+    hero.addEventListener("pointerleave", () => hero.classList.remove("is-tracing"));
   }
 
   // Títulos .split: cada palavra vira <span class="w"><span>palavra</span></span>
@@ -188,6 +258,7 @@ if (document.currentScript) {
   const stack = document.querySelector(".stack");
   if (stack) {
     const frase = document.getElementById("stack-frase");
+    const aviso = document.getElementById("stack-aviso");
     const tools = [...stack.querySelectorAll(".tool")];
     const escolhe = (t) => {
       if (t.getAttribute("aria-pressed") === "true") return;
@@ -198,7 +269,9 @@ if (document.currentScript) {
       frase.classList.remove("troca"); void frase.offsetWidth; frase.classList.add("troca");
     };
     tools.forEach((t) => {
-      t.addEventListener("click", () => escolhe(t));
+      // Só o clique (toque ou teclado) é anunciado ao leitor de tela; passar o mouse
+      // pela fileira troca a frase na tela sem disparar dez avisos seguidos.
+      t.addEventListener("click", () => { escolhe(t); if (aviso) aviso.textContent = frase.textContent; });
       if (temMouse) t.addEventListener("pointerenter", () => escolhe(t));
     });
     if (reduz || !("IntersectionObserver" in window)) stack.classList.add("is-in");
@@ -235,4 +308,4 @@ if (document.currentScript) {
       passos.forEach((p) => io.observe(p));
     }
   }
-})();
+});
