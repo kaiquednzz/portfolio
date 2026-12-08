@@ -25,10 +25,9 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/home.css">
-  <link rel="stylesheet" href="assets/css/lab.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/escolha.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -37,7 +36,7 @@
     <div class="wrap glass">
       <a class="brand" href="./" aria-label="Kaique, página inicial">kaique<span>.</span></a>
       <nav class="site-nav" aria-label="Principal">
-        <a href="#escolha">Experimente</a>
+        <a href="#escolha">Soluções</a>
         <a href="#projetos">Projetos</a>
         <a href="#processo">Como funciona</a>
         <a href="#perguntas">Dúvidas</a>
@@ -46,7 +45,7 @@
       <a class="btn small solid header-cta" href="briefing/">Começar</a>
       <details class="mobile-menu"><summary>Menu</summary>
         <nav class="mobile-links" aria-label="Principal">
-        <a href="#escolha">Experimente</a>
+        <a href="#escolha">Soluções</a>
         <a href="#projetos">Projetos</a>
         <a href="#processo">Como funciona</a>
         <a href="#perguntas">Dúvidas</a>
@@ -71,101 +70,113 @@
           <a class="btn solid magnet" href="#escolha">Descobrir o que você precisa <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <fieldset class="workbench">
-        <legend class="sr-only">Explore um projeto</legend>
-        <input class="sr-only" type="radio" name="preview" id="preview-iejb" checked aria-label="IEJB Hub">
-        <input class="sr-only" type="radio" name="preview" id="preview-barbearia" aria-label="A Barbearia">
-        <input class="sr-only" type="radio" name="preview" id="preview-zuno" aria-label="Zuno">
-        <div class="work-screen">
-          <figure class="work-slide iejb">
-            <div class="work-image"><img src="projetos/iejb/img/hub-celular.webp" alt="Escala, avisos e agenda nos celulares dos membros." srcset="projetos/iejb/img/hub-previa.webp 720w, projetos/iejb/img/hub-celular.webp 1400w" sizes="(max-width: 780px) min(92vw, 550px), min(43vw, 490px)" fetchpriority="high"></div>
-            <figcaption><div><span class="mono">Sistema de gestão</span><strong>IEJB Hub</strong></div><a href="projetos/iejb/" aria-label="Ver case IEJB Hub">Ver case ↗</a></figcaption>
-          </figure>
-          <figure class="work-slide barbearia">
-            <div class="work-image"><img src="projetos/barbearia/img/barb-home.webp" alt="Página inicial da barbearia com acesso ao pedido de horário." decoding="async"></div>
-            <figcaption><div><span class="mono">Site institucional</span><strong>A Barbearia</strong></div><a href="projetos/barbearia/" aria-label="Ver case A Barbearia">Ver case ↗</a></figcaption>
-          </figure>
-          <figure class="work-slide zuno">
-            <div class="work-image"><img src="projetos/zuno/img/zuno-hero.webp" alt="Abertura da marca fictícia Zuno, em preto e dourado." decoding="async"></div>
-            <figcaption><div><span class="mono">Estudo de marca</span><strong>Zuno</strong></div><a href="projetos/zuno/" aria-label="Ver case Zuno">Ver case ↗</a></figcaption>
-          </figure>
-          <span class="work-progress" aria-hidden="true"></span>
+      <!-- A folha: um site em rascunho. A lente de vidro segue o mouse (no celular
+           passeia sozinha) e revela, por baixo, o mesmo site pronto. home.js clona
+           o site pronto para a camada de rascunho; sem JavaScript, só o pronto aparece. -->
+      <div class="folha" id="folha">
+        <div class="folha-bar" aria-hidden="true"><b></b><b></b><b></b><span class="mono">casamoura.com.br</span><em class="mono">exemplo</em></div>
+        <div class="folha-tela" role="img" aria-label="Exemplo de um site de café: o rascunho tracejado e, sob a lente, o mesmo site pronto.">
+          <div class="camada pronto" aria-hidden="true"><div class="site">
+            <div class="blk s-nav" data-label="menu"><b class="logo">Casa Moura</b><span class="s-links"><span>Cardápio</span><span>Sobre</span><span>Contato</span></span><span class="s-pill">Reservar</span></div>
+            <div class="blk s-hero" data-label="título + chamada"><span class="s-kick">Café · Vila Madalena</span><strong class="s-xl">Café de verdade, feito devagar.</strong><span class="s-sub">Grãos da Mantiqueira, torrados aqui mesmo.</span><span class="s-row"><span class="s-pill">Reservar mesa</span><span class="s-nota">★ 4,9 · 320 avaliações</span></span></div>
+            <div class="blk s-img" data-label="imagem"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="vapor" d="M50 30c-6-8 6-12 0-20M64 32c-6-8 6-12 0-20M78 30c-6-8 6-12 0-20"/><path class="xicara" d="M34 46h64v20a32 32 0 0 1-64 0z"/><path class="asa" d="M98 52h6a10 10 0 0 1 0 20h-8"/><ellipse class="pires" cx="66" cy="102" rx="44" ry="7"/></svg></div>
+            <div class="blk s-c1" data-label="destaque"><b>Torra da casa</b><span>Toda terça e sexta.</span></div>
+            <div class="blk s-c2" data-label="destaque"><b>Brunch até 14h</b><span>Pão de fermentação natural.</span></div>
+            <div class="blk s-c3" data-label="destaque"><b>Wi-fi e tomada</b><span>Fique o tempo que quiser.</span></div>
+          </div></div>
+          <svg class="lente" aria-hidden="true">
+            <defs>
+              <linearGradient id="lente-brilho" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/>
+              </linearGradient>
+              <radialGradient id="lente-miolo" gradientUnits="objectBoundingBox" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2f4cf0" stop-opacity=".1"/>
+              </radialGradient>
+              <filter id="lente-sombra" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <path class="l-sombra"/><path class="l-miolo"/><path class="l-borda"/><path class="l-brilho"/>
+          </svg>
         </div>
-        <div class="work-tools">
-          <div class="work-picker"><label for="preview-iejb">IEJB Hub</label><label for="preview-barbearia">A Barbearia</label><label for="preview-zuno">Zuno</label></div>
-          <button type="button" class="work-zoom" aria-pressed="false" hidden>Lupa</button>
+        <div class="folha-tools">
+          <p class="folha-dica mono" aria-hidden="true"><span class="d-mouse">Passe o mouse no rascunho</span><span class="d-toque">Arraste a lente pelo rascunho</span></p>
+          <button type="button" class="folha-ver" aria-pressed="false" hidden><span class="v-on">Ver pronto</span><span class="v-off">Ver rascunho</span></button>
         </div>
-        <p class="zoom-help" hidden>Toque na captura ou use as setas para mover a lupa.</p>
-      </fieldset>
+      </div>
     </section>
 
-    <!-- 2. LABORATÓRIO: o visitante parte do problema, experimenta e descobre o que precisa.
-         Sem JavaScript, cada card é um link direto para o briefing. -->
+    <!-- 2. CENAS: três situações reais. Cada uma aponta a dor, diz o que eu faço e
+         monta um site de exemplo bloco por bloco quando entra na tela (home.js).
+         Sem JavaScript, os sites já aparecem prontos. -->
     <section class="sec wrap" id="escolha" aria-labelledby="escolha-title">
-      <h2 class="sec-title split" id="escolha-title">O que está te atrapalhando?</h2>
-      <p class="sec-lead">Escolha um problema e teste combinações. Cada mudança aparece na simulação. Já sabe o que precisa? <a href="briefing/">Ir ao briefing</a>.</p>
+      <h2 class="sec-title split" id="escolha-title">Alguma dessas é você?</h2>
 
-      <div class="cards" id="cards">
-        <a class="card tilt reveal" style="--d:0" href="briefing/?tipo=landing" data-lab="clientes">
-          <div class="thumb" aria-hidden="true"><i style="width:40%"></i><i style="height:28px"></i><i style="width:70%"></i><i></i></div>
-          <h3>Poucos clientes me encontram</h3>
-          <p>Quero ser achado e chamado.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="card tilt reveal" style="--d:1" href="briefing/?tipo=institucional" data-lab="imagem">
-          <div class="thumb" aria-hidden="true"><i></i><i style="height:22px;width:60%"></i><i style="width:30%"></i><i style="width:85%"></i></div>
-          <h3>Meu negócio merece uma vitrine melhor</h3>
-          <p>Quero passar a confiança que já tenho.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="card tilt reveal" style="--d:2" href="briefing/?tipo=sistema" data-lab="rotina">
-          <div class="thumb" aria-hidden="true" style="grid-template-columns:1fr 3fr"><i style="height:44px;grid-row:span 3"></i><i></i><i style="height:18px"></i><i></i></div>
-          <h3>Faço tudo na mão e se perde</h3>
-          <p>Agenda, pedidos e clientes soltos.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="card tilt reveal" style="--d:3" href="briefing/?tipo=ajuda" data-lab="duvida">
-          <div class="thumb" aria-hidden="true"><i style="width:60%"></i><i style="width:45%;justify-self:end"></i><i style="width:70%"></i><i style="width:40%;justify-self:end"></i></div>
-          <h3>Não sei o que preciso</h3>
-          <p>Sem problema. Compare lado a lado.</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div id="palco" class="stage" data-phase="idle" data-modo="exp" hidden tabindex="-1" role="region" aria-labelledby="palco-title">
-        <div class="head">
-          <span class="eyebrow mono" id="palco-eyebrow"></span>
-          <h3 id="palco-title" tabindex="-1"></h3>
-          <p id="palco-desc"></p>
-        </div>
-        <div class="browser" aria-hidden="true">
-          <div class="bar"><b></b><b></b><b></b><span class="mono" id="palco-url"></span><em class="mono">exemplo</em></div>
-          <div class="screen" id="screen"></div>
-        </div>
-        <div class="panel">
-          <p class="lab-ask mono" id="lab-ask"></p>
-          <div class="switches" id="switches" role="group" aria-labelledby="lab-ask"></div>
-          <p class="reading" id="reading" aria-hidden="true"><span class="num" id="read-num"></span><span class="cap" id="read-cap"></span></p>
-          <p class="sr-only" id="read-sr" aria-live="polite"></p>
-          <div class="rec-wrap" id="rec-wrap" inert><div class="rec" id="rec"><div class="rec-in">
-            <span class="eyebrow mono">Minha leitura</span>
-            <h4 id="rec-title"></h4>
-            <p id="rec-why"></p>
-            <p class="honest" id="rec-honest"></p>
-            <div class="actions">
-              <a class="btn solid magnet" id="palco-cta" href="briefing/"><span id="palco-cta-text">Conversar sobre isso</span> <span class="arr" aria-hidden="true">→</span></a>
-              <a class="btn" id="rec-wa" href="https://wa.me/5511937106782" target="_blank" rel="noopener">WhatsApp</a>
-              <button class="btn" type="button" id="rec-go" hidden>Experimentar esse caminho</button>
-            </div>
-          </div></div></div>
-          <div class="row-links">
-            <button class="linkish" type="button" id="voltar">Testar outro problema</button>
-            <button class="linkish" type="button" id="replay">Recomeçar</button>
+      <div class="cenas">
+        <article class="cena" data-phase="cor" aria-labelledby="cena-1">
+          <div class="cena-txt">
+            <span class="cena-n mono">01 · Landing page</span>
+            <h3 class="cena-dor" id="cena-1">Imagine que você tem um produto incrível <em>e ninguém sabe que ele existe.</em></h3>
+            <p class="cena-resp"><span class="mono">Eu faço sob medida</span> Uma página com um objetivo só: fazer quem chega te chamar.</p>
+            <a class="btn solid magnet" href="briefing/?tipo=landing&amp;lab=clientes">Quero uma assim <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <div class="phase-label mono" aria-hidden="true"><span class="dot"></span><span id="phase-text"></span></div>
-        </div>
+          <div class="browser" aria-hidden="true">
+            <div class="bar"><b></b><b></b><b></b><span class="mono">estudioambar.com.br</span><em class="mono">exemplo</em></div>
+            <div class="screen s-landing">
+              <div class="b nav" data-label="menu" style="--i:0"><span class="t-l">Âmbar</span><span class="pill">Agendar aula</span></div>
+              <div class="b hero-b" data-label="título + chamada" style="--i:1"><span class="t-xl">Pilates que cabe na sua rotina.</span><span class="t-s">Turmas de 4 pessoas, a 5 min do centro.</span><span class="pill">Primeira aula grátis</span></div>
+              <div class="b img" data-label="imagem" style="--i:2"></div>
+              <div class="b f1" data-label="benefício" style="--i:3"><strong>Turmas pequenas</strong><span class="t-s">Atenção de verdade.</span></div>
+              <div class="b f2" data-label="benefício" style="--i:4"><strong>Horários flexíveis</strong><span class="t-s">Das 6h às 21h.</span></div>
+              <div class="b f3" data-label="benefício" style="--i:5"><strong>Fisioterapeutas</strong><span class="t-s">Equipe formada.</span></div>
+              <div class="b form" data-label="formulário" style="--i:6"><span>Seu WhatsApp</span><span class="pill">Quero minha aula</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cena" data-phase="cor" aria-labelledby="cena-2">
+          <div class="cena-txt">
+            <span class="cena-n mono">02 · Site institucional</span>
+            <h3 class="cena-dor" id="cena-2">Alguém te indica, a pessoa pesquisa seu nome <em>e encontra um perfil esquecido.</em></h3>
+            <p class="cena-resp"><span class="mono">Eu faço sob medida</span> Um site que mostra quem você é, o que faz e onde te achar.</p>
+            <a class="btn solid magnet" href="briefing/?tipo=institucional&amp;lab=imagem">Quero um assim <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+          <div class="browser" aria-hidden="true">
+            <div class="bar"><b></b><b></b><b></b><span class="mono">ribeirocontabil.com.br</span><em class="mono">exemplo</em></div>
+            <div class="screen s-inst">
+              <div class="b nav" data-label="menu" style="--i:0"><span class="t-l">Ribeiro Contábil</span><span class="links"><span>Serviços</span><span>Sobre</span><span>Contato</span></span></div>
+              <div class="b hero-b" data-label="título" style="--i:1"><span class="t-xl">Contabilidade clara e sem complicação.</span><span class="pill">Falar com um contador</span></div>
+              <div class="b img" data-label="foto" style="--i:2"></div>
+              <div class="b sv1" data-label="serviço" style="--i:3"><strong>Abertura de empresa</strong><span class="t-s">MEI, ME e LTDA.</span></div>
+              <div class="b sv2" data-label="serviço" style="--i:4"><strong>Folha de pagamento</strong><span class="t-s">Todo mês, no prazo.</span></div>
+              <div class="b sv3" data-label="serviço" style="--i:5"><strong>Imposto de renda</strong><span class="t-s">Pessoa física e jurídica.</span></div>
+              <div class="b about" data-label="sobre" style="--i:6"><span><strong>18 anos</strong> atendendo a região</span><span class="pill">Conheça a equipe</span></div>
+              <div class="b foot" data-label="rodapé" style="--i:7"><span class="t-s">Rua das Flores, 120</span><span class="t-s">Seg a sex, 8h às 18h</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cena" data-phase="cor" aria-labelledby="cena-3">
+          <div class="cena-txt">
+            <span class="cena-n mono">03 · Sistema sob medida</span>
+            <h3 class="cena-dor" id="cena-3">Agenda no caderno, pedido no WhatsApp, caixa na planilha. <em>Numa terça cheia, algo se perde.</em></h3>
+            <p class="cena-resp"><span class="mono">Eu faço sob medida</span> Um sistema com a sua rotina inteira num lugar só.</p>
+            <a class="btn solid magnet" href="briefing/?tipo=sistema&amp;lab=rotina">Quero um assim <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+          <div class="browser" aria-hidden="true">
+            <div class="bar"><b></b><b></b><b></b><span class="mono">app.agendaja.com.br</span><em class="mono">exemplo</em></div>
+            <div class="screen s-sys">
+              <div class="b side" data-label="menu" style="--i:0"><strong>AgendaJá</strong><span class="t-s">Início</span><span class="t-s">Agenda</span><span class="t-s">Clientes</span><span class="t-s">Caixa</span></div>
+              <div class="b topb" data-label="topo" style="--i:1"><strong>Bom dia, Marina</strong><span class="t-s">Seg, 30 nov</span></div>
+              <div class="b kpi" data-label="indicador" style="--i:2"><span class="t-s">Hoje</span><span class="t-l">14 horários</span></div>
+              <div class="b kpi" data-label="indicador" style="--i:3"><span class="t-s">Semana</span><span class="t-l">R$ 3.240</span></div>
+              <div class="b kpi" data-label="indicador" style="--i:4"><span class="t-s">Faltas</span><span class="t-l">2</span></div>
+              <div class="b chart" data-label="gráfico" style="--i:5"><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:74%"></i><i style="height:92%"></i><i style="height:58%"></i></div></div>
+              <div class="b table" data-label="tabela" style="--i:6"><div class="trow"><span>Ana</span><span>09:00</span><span class="tag">ok</span></div><div class="trow"><span>Bruno</span><span>10:30</span><span class="tag">ok</span></div><div class="trow"><span>Carla</span><span>11:00</span><span class="t-s">…</span></div></div>
+            </div>
+          </div>
+        </article>
       </div>
-      <p class="sr-only" id="aviso" aria-live="polite"></p>
+
+      <p class="cenas-fim">Não se viu em nenhuma? <a href="briefing/?tipo=ajuda">Me conta o que está acontecendo</a> e eu te digo o caminho mais simples.</p>
     </section>
 
     <!-- 3. PROJETOS: a prova -->
@@ -305,7 +316,7 @@
       <div>
         <h2>Navegar</h2>
         <ul>
-          <li><a href="#escolha">Experimente</a></li>
+          <li><a href="#escolha">Soluções</a></li>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#processo">Como funciona</a></li><li><a href="#sobre">Perfil técnico</a></li>
           <li><a href="briefing/">Briefing</a></li>

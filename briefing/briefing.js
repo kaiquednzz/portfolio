@@ -13,12 +13,12 @@
   const contexto = new URLSearchParams();
   if (TIPOS.includes(tipo)) contexto.set("tipo", tipo);
 
-  // Vindo do laboratório da home: mostra o que o visitante já descobriu.
+  // Vindo de uma cena da home: mostra o que o visitante já descobriu.
   // Só valores conhecidos entram (lista fixa abaixo) e tudo vai por textContent.
   const LAB = {
-    clientes: { caso: "Poucos clientes me encontram e me chamam.", sw: { foco: "Uma página com um objetivo só", zap: "WhatsApp sempre à mão", prova: "Prova de quem já gostou à vista" } },
-    imagem: { caso: "Meu negócio precisa passar mais confiança.", sw: { onde: "Mostrar onde fica", faz: "Mostrar o que faço", confia: "Mostrar por que confiar" } },
-    rotina: { caso: "Faço tudo na mão e as coisas se perdem.", sw: { junta: "Juntar tudo num lugar só", lembrete: "Lembrar o cliente sozinho", equipe: "Mais de uma pessoa usa" } }
+    clientes: { caso: "Tenho algo bom, mas pouca gente sabe que existe.", sw: { foco: "Uma página com um objetivo só", zap: "WhatsApp sempre à mão", prova: "Prova de quem já gostou à vista" } },
+    imagem: { caso: "Quem me procura encontra só um perfil esquecido.", sw: { onde: "Mostrar onde fica", faz: "Mostrar o que faço", confia: "Mostrar por que confiar" } },
+    rotina: { caso: "Agenda, pedidos e caixa espalhados: algo sempre se perde.", sw: { junta: "Juntar tudo num lugar só", lembrete: "Lembrar o cliente sozinho", equipe: "Mais de uma pessoa usa" } }
   };
   const params = new URLSearchParams(location.search), lab = LAB[params.get("lab")], box = document.getElementById("contexto");
   if (Object.hasOwn(LAB, params.get("lab")) && box) {
@@ -28,6 +28,7 @@
     contexto.set("lab", params.get("lab"));
     if (itens.length) contexto.set("sw", itens.join("."));
     document.getElementById("ctx-lista").replaceChildren(...itens.map((k) => Object.assign(document.createElement("li"), { textContent: lab.sw[k] })));
+    document.getElementById("ctx-lista").hidden = !itens.length;
     box.hidden = false;
   }
 
