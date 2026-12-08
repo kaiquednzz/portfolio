@@ -199,13 +199,14 @@
     if (!caixa || !cenas.length) return;
     // Roteiro (tela presa, rolagem conduz) só com espaço vertical e sem pedido de menos movimento.
     if (!reduz && matchMedia("(min-height: 600px)").matches) return roteiro(caixa, cenas);
-    if (reduz || !("IntersectionObserver" in window)) { cenas.forEach((c) => c.classList.add("is-on")); return; }
+    if (reduz || !("IntersectionObserver" in window)) { cenas.forEach((c) => c.classList.add("is-on", "resultado")); return; }
     cenas.forEach((c) => { c.dataset.phase = "idle"; });
     const monta = (c) => {
       c.classList.add("is-on");
       const blocos = c.querySelectorAll(".b").length;
       setTimeout(() => { c.dataset.phase = "wire"; }, 650);
       setTimeout(() => { c.dataset.phase = "cor"; }, 650 + blocos * 110 + 750);
+      setTimeout(() => { c.classList.add("resultado"); }, 650 + blocos * 110 + 1900);
     };
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { io.unobserve(e.target); monta(e.target); }
@@ -218,15 +219,34 @@
   //   0,02 a 0,38  as palavras da dor acendem uma a uma
   //   0,40         o marca-texto passa
   //   0,46         "Eu faço sob medida" e a resposta
-  //   0,50 a 0,72  os blocos do site pousam, um por vez, tracejados
-  //   0,76         a tinta entra
-  //   0,80         o botão
+  //   0,48 a 0,68  os blocos do site pousam, um por vez, tracejados
+  //   0,72         a tinta entra
+  //   0,76         o botão
+  //   0,82         o resultado: a mensagem chega, o Google acha, o lembrete sai
   //   até 1        pausa com tudo pronto, e a próxima cena entra
+  // Enquanto a seção está presa, o botão do cabeçalho fala da cena atual.
   function roteiro(caixa, cenas) {
-    const FASES = { palavras: [0.02, 0.36], marca: 0.4, resposta: 0.46, blocos: [0.5, 0.22], cor: 0.76, botao: 0.8 };
+    const FASES = { palavras: [0.02, 0.36], marca: 0.4, resposta: 0.46, blocos: [0.48, 0.2], cor: 0.72, botao: 0.76, resultado: 0.82 };
+    const CTA = ["Quero uma landing", "Quero um site", "Quero um sistema"];
     caixa.classList.add("is-roteiro");
     const palco = caixa.querySelector(".cenas-palco");
     const numero = caixa.querySelector(".cenas-guia b");
+    const destinos = cenas.map((c) => c.querySelector(".cena-txt > .btn")?.getAttribute("href"));
+    const botoes = [...document.querySelectorAll(".site-header a.btn.solid")].map((el) => ({
+      el, texto: el.textContent, href: el.getAttribute("href"), curto: el.classList.contains("header-cta")
+    }));
+    let contexto = -1;
+    const falaDa = (k) => {
+      if (k === contexto) return;
+      contexto = k;
+      botoes.forEach(({ el, texto, href, curto }) => {
+        const t = k < 0 ? texto : curto ? "Quero essa" : CTA[k];
+        if (el.textContent === t) return;
+        el.textContent = t;
+        el.setAttribute("href", k < 0 ? href : destinos[k] || href);
+        el.classList.remove("troca"); void el.offsetWidth; el.classList.add("troca");
+      });
+    };
 
     // Cada palavra da dor vira <span class="pl">, inclusive dentro do <em>.
     const embrulha = (no, lista) => {
@@ -268,6 +288,8 @@
       blocos.forEach((b, k) => b.classList.toggle("on", p > FASES.blocos[0] + (k / blocos.length) * FASES.blocos[1]));
       c.dataset.phase = p > FASES.cor ? "cor" : "idle";
       c.classList.toggle("cta-on", p > FASES.botao);
+      c.classList.toggle("resultado", p > FASES.resultado);
+      falaDa(y > 0 && y < total ? i : -1);
     }
     const agenda = () => { if (!pendente) pendente = requestAnimationFrame(aplica); };
     addEventListener("scroll", agenda, { passive: true });

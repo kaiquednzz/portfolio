@@ -243,7 +243,7 @@ a:focus-visible .go { transform: rotate(-45deg); }
 .s-inst .nav { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
 .s-inst .hero-b { grid-column: 1 / 4; } .s-inst .img { grid-column: 4 / -1; }
 .s-inst .sv1 { grid-column: 1 / 3; } .s-inst .sv2 { grid-column: 3 / 5; } .s-inst .sv3 { grid-column: 5 / -1; }
-.s-inst .about { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+.s-inst .about { grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
 .s-inst .foot { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
 [data-phase="cor"] .s-inst { background: #eef3f2; }
 [data-phase="cor"] .s-inst .b { background: #ffffff; color: #0f2b33; border-radius: 6px; }
@@ -402,7 +402,7 @@ a:focus-visible .go { transform: rotate(-45deg); }
 .tool:focus-visible { border-radius: 14px; }
 
 /* Nas faixas deitadas (menu, formulário, sobre), o botão fica no meio da altura. */
-.b:is(.nav, .form, .about) .pill { align-self: center; }
+.b:is(.nav, .form, .about) .pill { align-self: center; flex: 0 0 auto; }
 
 /* ---------- Cenas em roteiro (home.js liga .is-roteiro) ----------
    A seção fica alta e o palco, preso na tela. A rolagem escolhe a cena atual e o
@@ -457,3 +457,58 @@ a:focus-visible .go { transform: rotate(-45deg); }
 @media (min-width: 861px) { .cena:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 /* Antes do primeiro bloco, a tela é uma prancheta pontilhada (a tinta do fim a cobre). */
 .is-roteiro [data-phase="idle"] .screen { background-image: radial-gradient(rgba(13, 16, 20, 0.16) 1px, transparent 1.2px); background-size: 14px 14px; }
+
+/* ---------- Resultado: o site de exemplo funcionando ----------
+   No fim de cada cena (home.js liga .resultado) surge a prova de que deu certo:
+   a mensagem chega, o site aparece no Google, o lembrete sai. Um cartão de vidro
+   leve, só aqui, flutuando sobre o site. */
+.cena .browser { position: relative; }
+.ganho {
+  position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; max-width: 80%;
+  padding: 10px 14px; border-radius: 14px; font-size: 0.82rem; line-height: 1.3; color: var(--ink);
+  background: rgba(255, 255, 255, 0.84); -webkit-backdrop-filter: blur(14px) saturate(1.7); backdrop-filter: blur(14px) saturate(1.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(13, 16, 20, 0.06), 0 20px 40px -18px rgba(13, 16, 20, 0.5);
+  opacity: 0; translate: 0 18px; scale: 0.94; pointer-events: none;
+  transition: opacity 380ms var(--ease), translate 720ms var(--spring), scale 720ms var(--spring);
+}
+.ganho b { display: block; font-weight: 750; }
+.cena.resultado .ganho { opacity: 1; translate: 0 0; scale: 1; }
+.g-zap, .g-aviso { right: 14px; bottom: 14px; }
+.g-ico, .g-ok { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; }
+.g-ico { background: #1f9d55; }
+.g-ico svg { fill: #fff; }
+/* O resultado de busca desce do topo, como quem acabou de pesquisar. */
+.g-busca { left: 14px; top: 52px; display: grid; gap: 2px; translate: 0 -18px; }
+.g-q { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 500 0.72rem/1.2 var(--f-mono); color: var(--soft); }
+.g-q::before { content: "\2315  "; }
+.g-url { font-size: 0.72rem; color: #1a7f37; }
+.g-busca b { color: #1a3fd1; font-size: 0.92rem; }
+.g-nota { font-size: 0.72rem; color: #a35a00; }
+.g-aviso { background: rgba(29, 35, 48, 0.86); color: #e7ebf3; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 40px -18px rgba(0, 0, 0, 0.6); }
+.g-ok { background: #8fe3b0; color: #0d1017; }
+/* As faltas caem de 2 para 0. */
+.falta { display: inline-grid; }
+.falta > span { grid-area: 1 / 1; transition: opacity 400ms var(--ease), translate 600ms var(--ease); }
+.falta > span:last-child { opacity: 0; translate: 0 0.6em; }
+.cena.resultado .falta > span:first-child { opacity: 0; translate: 0 -0.6em; }
+.cena.resultado .falta > span:last-child { opacity: 1; translate: 0 0; }
+@media (max-width: 860px) { .ganho { font-size: 0.72rem; padding: 8px 11px; max-width: 88%; } .g-ico, .g-ok { width: 26px; height: 26px; } .g-busca { top: 44px; } }
+
+/* ---------- Fechamento: qual delas é você? ---------- */
+.escolha-fim { margin-top: clamp(56px, 8vw, 104px); display: grid; gap: 22px; justify-items: center; text-align: center; }
+.escolha-fim h3 { margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -0.03em; }
+.escolha-opcoes { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.opcao {
+  position: relative; display: grid; gap: 10px; align-content: start; min-height: 128px; padding: 20px 64px 20px 20px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-l); background: var(--card); color: inherit; text-decoration: none;
+  font: 700 clamp(1.05rem, 1.5vw, 1.2rem)/1.3 var(--f-body); text-wrap: balance;
+}
+.opcao .mono { color: var(--pencil); font-weight: 500; font-size: 0.78rem; }
+.opcao .go { position: absolute; right: 16px; bottom: 16px; }
+.opcao:hover { border-color: var(--pencil); }
+.escolha-outra { color: var(--soft); max-width: 46ch; text-wrap: balance; }
+@media (max-width: 760px) { .escolha-opcoes { grid-template-columns: minmax(0, 1fr); } .opcao { min-height: 0; } }
+
+/* O botão do cabeçalho troca de texto conforme a cena (home.js). */
+.site-header .btn.troca { animation: brota 460ms var(--ease) both; }
+@keyframes brota { from { opacity: 0; transform: translateY(6px) scale(0.96); } }

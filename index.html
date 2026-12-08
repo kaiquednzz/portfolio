@@ -131,6 +131,7 @@
               <div class="b f3" data-label="benefício" style="--i:5"><strong>Fisioterapeutas</strong><span class="t-s">Equipe formada.</span></div>
               <div class="b form" data-label="formulário" style="--i:6"><span>Seu WhatsApp</span><span class="pill">Quero minha aula</span></div>
             </div>
+            <div class="ganho g-zap"><i class="g-ico"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.6 3.1 6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8z"/></svg></i><span><b>Nova mensagem · agora</b><span>Oi! Quero minha aula grátis.</span></span></div>
           </div>
         </article>
 
@@ -153,6 +154,7 @@
               <div class="b about" data-label="sobre" style="--i:6"><span><strong>18 anos</strong> atendendo a região</span><span class="pill">Conheça a equipe</span></div>
               <div class="b foot" data-label="rodapé" style="--i:7"><span class="t-s">Rua das Flores, 120</span><span class="t-s">Seg a sex, 8h às 18h</span></div>
             </div>
+            <div class="ganho g-busca"><span class="g-q">contador em são roque</span><span class="g-url">ribeirocontabil.com.br</span><b>Ribeiro Contábil · Contabilidade clara</b><span class="g-nota">★★★★★ 4,9 · 127 avaliações</span></div>
           </div>
         </article>
 
@@ -170,17 +172,27 @@
               <div class="b topb" data-label="topo" style="--i:1"><strong>Bom dia, Marina</strong><span class="t-s">Seg, 30 nov</span></div>
               <div class="b kpi" data-label="indicador" style="--i:2"><span class="t-s">Hoje</span><span class="t-l">14 horários</span></div>
               <div class="b kpi" data-label="indicador" style="--i:3"><span class="t-s">Semana</span><span class="t-l">R$ 3.240</span></div>
-              <div class="b kpi" data-label="indicador" style="--i:4"><span class="t-s">Faltas</span><span class="t-l">2</span></div>
+              <div class="b kpi" data-label="indicador" style="--i:4"><span class="t-s">Faltas</span><span class="t-l falta"><span>2</span><span>0</span></span></div>
               <div class="b chart" data-label="gráfico" style="--i:5"><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:74%"></i><i style="height:92%"></i><i style="height:58%"></i></div></div>
-              <div class="b table" data-label="tabela" style="--i:6"><div class="trow"><span>Ana</span><span>09:00</span><span class="tag">ok</span></div><div class="trow"><span>Bruno</span><span>10:30</span><span class="tag">ok</span></div><div class="trow"><span>Carla</span><span>11:00</span><span class="t-s">…</span></div></div>
+              <div class="b table" data-label="tabela" style="--i:6"><div class="trow"><span>Ana</span><span>09:00</span><span class="tag">ok</span></div><div class="trow"><span>Bruno</span><span>10:30</span><span class="tag">ok</span></div><div class="trow"><span>Carla</span><span>11:00</span><span class="tag falta"><span class="t-s">…</span><span>ok</span></span></div></div>
             </div>
+            <div class="ganho g-aviso"><i class="g-ok">✓</i><span><b>Lembrete enviado</b><span>Carla confirmou o horário das 11h.</span></span></div>
           </div>
         </article>
           <div class="cenas-guia" aria-hidden="true"><span class="mono"><b>01</b> / 03</span><i><i></i></i></div>
         </div>
       </div>
 
-      <p class="cenas-fim">Não se viu em nenhuma? <a href="briefing/?tipo=ajuda">Me conta o que está acontecendo</a> e eu te digo o caminho mais simples.</p>
+      <!-- Fechamento: o visitante diz qual cena é a dele e já cai no briefing certo. -->
+      <div class="escolha-fim">
+        <h3 class="split">Qual delas é você?</h3>
+        <div class="escolha-opcoes">
+          <a class="opcao reveal" style="--d:0" href="briefing/?tipo=landing&amp;lab=clientes"><span class="mono">01 · Landing page</span>Tenho algo bom, mas pouca gente sabe<span class="go" aria-hidden="true">→</span></a>
+          <a class="opcao reveal" style="--d:1" href="briefing/?tipo=institucional&amp;lab=imagem"><span class="mono">02 · Site institucional</span>Quem me procura não me encontra direito<span class="go" aria-hidden="true">→</span></a>
+          <a class="opcao reveal" style="--d:2" href="briefing/?tipo=sistema&amp;lab=rotina"><span class="mono">03 · Sistema sob medida</span>Minha rotina vive se perdendo<span class="go" aria-hidden="true">→</span></a>
+        </div>
+        <p class="escolha-outra reveal" style="--d:3">Nenhuma delas? <a href="briefing/?tipo=ajuda">Me conta o que está acontecendo</a> e eu te digo o caminho mais simples.</p>
+      </div>
     </section>
 
     <!-- 3. PROJETOS: a prova -->
