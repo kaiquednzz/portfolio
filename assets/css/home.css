@@ -403,3 +403,57 @@ a:focus-visible .go { transform: rotate(-45deg); }
 
 /* Nas faixas deitadas (menu, formulário, sobre), o botão fica no meio da altura. */
 .b:is(.nav, .form, .about) .pill { align-self: center; }
+
+/* ---------- Cenas em roteiro (home.js liga .is-roteiro) ----------
+   A seção fica alta e o palco, preso na tela. A rolagem escolhe a cena atual e o
+   quanto dela já apareceu: as palavras acendem uma a uma, o marca-texto passa, a
+   resposta chega e o site se monta bloco a bloco. home.js só troca classes; as
+   transições daqui fazem o movimento, nos dois sentidos da rolagem. */
+.cenas-guia { display: none; }
+.cenas.is-roteiro { height: calc(3 * 150vh + 100vh); }
+.is-roteiro .cenas-palco {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; align-items: center; padding: 92px 0 72px;
+}
+.is-roteiro .cena { grid-area: 1 / 1; }
+.is-roteiro .cena :is(.cena-txt, .browser) { transition: opacity 520ms var(--ease), translate 760ms var(--ease); }
+.is-roteiro .cena .browser { transition-delay: 70ms; }
+.is-roteiro .cena:not(.is-atual) { pointer-events: none; }
+.is-roteiro .cena:not(.is-atual) :is(.cena-txt, .browser) { opacity: 0; translate: 0 48px; }
+.is-roteiro .cena.passou :is(.cena-txt, .browser) { translate: 0 -48px; }
+
+/* Palavra por palavra: começam quase apagadas e acendem com a rolagem. */
+.is-roteiro .cena-dor .pl { opacity: 0.14; transition: opacity 280ms linear; }
+.is-roteiro .cena-dor .pl.on { opacity: 1; }
+.is-roteiro .cena-dor em { background-size: 0% 100%; transition: background-size 800ms cubic-bezier(0.65, 0, 0.35, 1); }
+.is-roteiro .cena.marca .cena-dor em { background-size: 100% 100%; }
+.is-roteiro .cena-resp { opacity: 0; translate: 0 14px; transition: opacity 500ms var(--ease), translate 700ms var(--ease); }
+.is-roteiro .cena.resp-on .cena-resp { opacity: 1; translate: 0 0; }
+/* O botão magnético já usa translate: aqui ele só ganha foco (desfoque -> nítido). */
+.is-roteiro .cena-txt > .btn { opacity: 0; filter: blur(6px); transition: opacity 500ms var(--ease), filter 500ms var(--ease), translate 420ms var(--spring), transform var(--t-micro) var(--ease), background var(--t-micro) var(--ease); }
+.is-roteiro .cena.cta-on .cena-txt > .btn { opacity: 1; filter: none; }
+
+/* Blocos: cada um pousa tracejado no seu ponto da rolagem; a tinta vem junta no fim. */
+.is-roteiro .b { transition-delay: 0ms; }
+.is-roteiro .b.on { opacity: 1; transform: none; }
+.is-roteiro [data-phase="cor"] .b { transition-delay: calc(var(--i, 0) * 60ms); }
+
+/* Guia: em qual cena você está e quanto falta. */
+.is-roteiro .cenas-guia { display: flex; align-items: center; gap: 14px; position: absolute; left: 0; right: 0; bottom: 26px; color: var(--soft); }
+.cenas-guia b { color: var(--ink); font-weight: 500; }
+.cenas-guia > i { position: relative; flex: 1; height: 2px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.cenas-guia > i > i { position: absolute; inset: 0; background: var(--pencil); transform-origin: left; transform: scaleX(var(--total, 0)); }
+
+@media (max-width: 860px) {
+  .is-roteiro .cenas-palco { padding: 84px 0 56px; }
+  .is-roteiro .cena { gap: 18px; align-content: center; }
+  .is-roteiro .cena-txt { gap: 12px; }
+  .is-roteiro .cena-dor { font-size: clamp(1.45rem, 6.4vw, 2rem); }
+  .is-roteiro .cena-resp { font-size: 0.98rem; }
+  .is-roteiro .cena .browser { width: min(100%, calc((100svh - 470px) * 1.45)); justify-self: center; }
+  .is-roteiro .cenas-guia { bottom: 18px; }
+}
+/* Cena par: o site troca de lado e mantém o mesmo tamanho. */
+@media (min-width: 861px) { .cena:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+/* Antes do primeiro bloco, a tela é uma prancheta pontilhada (a tinta do fim a cobre). */
+.is-roteiro [data-phase="idle"] .screen { background-image: radial-gradient(rgba(13, 16, 20, 0.16) 1px, transparent 1.2px); background-size: 14px 14px; }

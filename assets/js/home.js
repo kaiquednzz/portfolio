@@ -194,8 +194,11 @@
   });
 
   seguro("cenas", () => {
+    const caixa = document.getElementById("cenas");
     const cenas = [...document.querySelectorAll(".cena")];
-    if (!cenas.length) return;
+    if (!caixa || !cenas.length) return;
+    // Roteiro (tela presa, rolagem conduz) só com espaço vertical e sem pedido de menos movimento.
+    if (!reduz && matchMedia("(min-height: 600px)").matches) return roteiro(caixa, cenas);
     if (reduz || !("IntersectionObserver" in window)) { cenas.forEach((c) => c.classList.add("is-on")); return; }
     cenas.forEach((c) => { c.dataset.phase = "idle"; });
     const monta = (c) => {
@@ -209,4 +212,73 @@
     }), { threshold: 0.35 });
     cenas.forEach((c) => io.observe(c));
   });
+
+  // ---------- Roteiro ----------
+  // A seção tem uma fatia de rolagem por cena. Dentro da fatia, p vai de 0 a 1:
+  //   0,02 a 0,38  as palavras da dor acendem uma a uma
+  //   0,40         o marca-texto passa
+  //   0,46         "Eu faço sob medida" e a resposta
+  //   0,50 a 0,72  os blocos do site pousam, um por vez, tracejados
+  //   0,76         a tinta entra
+  //   0,80         o botão
+  //   até 1        pausa com tudo pronto, e a próxima cena entra
+  function roteiro(caixa, cenas) {
+    const FASES = { palavras: [0.02, 0.36], marca: 0.4, resposta: 0.46, blocos: [0.5, 0.22], cor: 0.76, botao: 0.8 };
+    caixa.classList.add("is-roteiro");
+    const palco = caixa.querySelector(".cenas-palco");
+    const numero = caixa.querySelector(".cenas-guia b");
+
+    // Cada palavra da dor vira <span class="pl">, inclusive dentro do <em>.
+    const embrulha = (no, lista) => {
+      [...no.childNodes].forEach((f) => {
+        if (f.nodeType === 1) return embrulha(f, lista);
+        if (f.nodeType !== 3 || !f.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        f.textContent.split(/(\s+)/).forEach((p) => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) return frag.append(p);
+          const s = Object.assign(document.createElement("span"), { className: "pl", textContent: p });
+          lista.push(s); frag.append(s);
+        });
+        f.replaceWith(frag);
+      });
+      return lista;
+    };
+    const dados = cenas.map((c) => ({ c, palavras: embrulha(c.querySelector(".cena-dor"), []), blocos: [...c.querySelectorAll(".b")] }));
+    cenas.forEach((c) => { c.dataset.phase = "idle"; });
+
+    let atual = -1, pendente = 0, fatia = 1, total = 1;
+    const mede = () => { total = Math.max(1, caixa.offsetHeight - innerHeight); fatia = total / cenas.length; };
+
+    function aplica() {
+      pendente = 0;
+      const y = Math.min(total, Math.max(0, -caixa.getBoundingClientRect().top));
+      const i = Math.min(cenas.length - 1, Math.floor(y / fatia));
+      const p = (y - i * fatia) / fatia;
+      palco.style.setProperty("--total", (y / total).toFixed(4));
+      if (i !== atual) {
+        cenas.forEach((c, k) => { c.classList.toggle("is-atual", k === i); c.classList.toggle("passou", k < i); });
+        numero.textContent = String(i + 1).padStart(2, "0");
+        atual = i;
+      }
+      const { c, palavras, blocos } = dados[i];
+      palavras.forEach((w, k) => w.classList.toggle("on", p > FASES.palavras[0] + (k / palavras.length) * FASES.palavras[1]));
+      c.classList.toggle("marca", p > FASES.marca);
+      c.classList.toggle("resp-on", p > FASES.resposta);
+      blocos.forEach((b, k) => b.classList.toggle("on", p > FASES.blocos[0] + (k / blocos.length) * FASES.blocos[1]));
+      c.dataset.phase = p > FASES.cor ? "cor" : "idle";
+      c.classList.toggle("cta-on", p > FASES.botao);
+    }
+    const agenda = () => { if (!pendente) pendente = requestAnimationFrame(aplica); };
+    addEventListener("scroll", agenda, { passive: true });
+    addEventListener("resize", () => { mede(); agenda(); });
+
+    // Teclado: o foco que cai numa cena escondida rola até ela, já montada.
+    cenas.forEach((c, k) => c.addEventListener("focusin", () => {
+      if (k === atual) return;
+      scrollTo({ top: caixa.getBoundingClientRect().top + scrollY + (k + 0.9) * fatia, behavior: "instant" });
+    }));
+
+    mede(); aplica();
+  }
 })();

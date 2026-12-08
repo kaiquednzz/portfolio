@@ -104,13 +104,15 @@
       </div>
     </section>
 
-    <!-- 2. CENAS: três situações reais. Cada uma aponta a dor, diz o que eu faço e
-         monta um site de exemplo bloco por bloco quando entra na tela (home.js).
-         Sem JavaScript, os sites já aparecem prontos. -->
+    <!-- 2. CENAS: três situações em sequência (Imagine... Ou já pensou...? E se...?).
+         Com JavaScript, a tela fica presa e a rolagem conduz: a frase se revela palavra
+         por palavra e o site de exemplo se monta bloco a bloco (home.js). Sem JavaScript,
+         com movimento reduzido ou em tela baixa, as cenas ficam empilhadas e prontas. -->
     <section class="sec wrap" id="escolha" aria-labelledby="escolha-title">
       <h2 class="sec-title split" id="escolha-title">Alguma dessas é você?</h2>
 
-      <div class="cenas">
+      <div class="cenas" id="cenas">
+        <div class="cenas-palco">
         <article class="cena" data-phase="cor" aria-labelledby="cena-1">
           <div class="cena-txt">
             <span class="cena-n mono">01 · Landing page</span>
@@ -135,7 +137,7 @@
         <article class="cena" data-phase="cor" aria-labelledby="cena-2">
           <div class="cena-txt">
             <span class="cena-n mono">02 · Site institucional</span>
-            <h3 class="cena-dor" id="cena-2">Alguém te indica, a pessoa pesquisa seu nome <em>e encontra um perfil esquecido.</em></h3>
+            <h3 class="cena-dor" id="cena-2">Ou já pensou em alguém te indicar, a pessoa pesquisar seu nome <em>e encontrar um perfil esquecido?</em></h3>
             <p class="cena-resp"><span class="mono">Eu faço sob medida</span> Um site que mostra quem você é, o que faz e onde te achar.</p>
             <a class="btn solid magnet" href="briefing/?tipo=institucional&amp;lab=imagem">Quero um assim <span class="arr" aria-hidden="true">→</span></a>
           </div>
@@ -157,7 +159,7 @@
         <article class="cena" data-phase="cor" aria-labelledby="cena-3">
           <div class="cena-txt">
             <span class="cena-n mono">03 · Sistema sob medida</span>
-            <h3 class="cena-dor" id="cena-3">Agenda no caderno, pedido no WhatsApp, caixa na planilha. <em>Numa terça cheia, algo se perde.</em></h3>
+            <h3 class="cena-dor" id="cena-3">E se a agenda está no caderno, o pedido no WhatsApp e o caixa na planilha? <em>Numa terça cheia, algo se perde.</em></h3>
             <p class="cena-resp"><span class="mono">Eu faço sob medida</span> Um sistema com a sua rotina inteira num lugar só.</p>
             <a class="btn solid magnet" href="briefing/?tipo=sistema&amp;lab=rotina">Quero um assim <span class="arr" aria-hidden="true">→</span></a>
           </div>
@@ -174,6 +176,8 @@
             </div>
           </div>
         </article>
+          <div class="cenas-guia" aria-hidden="true"><span class="mono"><b>01</b> / 03</span><i><i></i></i></div>
+        </div>
       </div>
 
       <p class="cenas-fim">Não se viu em nenhuma? <a href="briefing/?tipo=ajuda">Me conta o que está acontecendo</a> e eu te digo o caminho mais simples.</p>
